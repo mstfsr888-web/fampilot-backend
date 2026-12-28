@@ -214,6 +214,7 @@ function title(seg, f, cuts, kids) {
 function clauses(sg, now, lang, mdy) {
   const f = fold(sg.t), hits = scan(f, now, lang, mdy); if (!hits.length) return [sg];
   const bare = (a, b) => f.slice(a, b).split('').map((c, k) => hits.some(h => k + a >= h.i && k + a < h.j) ? ' ' : c).join('').replace(/[^a-z]+/g, ' ').trim();
+  const bye = /,?\s+(?:(?:haftaya|yarin|pazartesi|cumaya) )?(?:gorusuruz|gorusmek uzere)|,\s+(?:see you|nos vemos|hasta (?:luego|pronto|la proxima|el|la))\b.*$/.exec(f); if (bye && bye.index > 6) return clauses({ ...sg, t: sg.t.slice(0, bye.index) }, now, lang, mdy);
   const cutAt = []; let from = 0;
   for (const m of f.matchAll(/,\s+(?:ve |and |y )?|\s+-\s+|\s+(?:ve|and|y)\s+/g)) {
     const i = m.index, j = i + m[0].length; if (hits.some(h => i >= h.i && i < h.j)) continue;
@@ -254,6 +255,7 @@ export function read(raw, ctx) {
     // Selamlama satırı
     if (!hits.length && !act && !con && /^(?:sayin|degerli|sevgili|dear|hola|hi|hello|merhaba|queridas|estimad|buenos|good|gunaydin|selam)/.test(words) && words.split(' ').length < 6) continue;
     if (!hits.length && POLITE.test(f)) continue;
+    if (!con && !act && !times.length && words.split(' ').length < 5 && /gorusuruz|gorusmek uzere|gorusuyoruz|\bsee (?:you|u|ya)\b|nos vemos|hasta (?:luego|pronto|manana|entonces)|\btalk (?:soon|then)\b/.test(f)) continue; // “haftaya görüşürüz” plan değildir
     if (!dates.length && !times.length && /^(?:haftalik )?(?:program|plan|horario|schedule|agenda|takvim|duyurular?|notlar|notes)$/.test(words)) continue;
     if (!hits.length && /(?:sinif ogretmeni|ogretmeniniz|okul (?:yonetimi|idaresi|mudurlugu)|class teacher|tutora?|headteacher|la direccion)\s*$/.test(words)) continue;
 

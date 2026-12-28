@@ -56,6 +56,9 @@ export const DEV = [
   ['es', 'Dentista de Ela pasado mañana a las 4 y media', [e('2026-12-30', '16:30', { c: ['Ela'], T: 'dentista' })]],
   ['es', 'Entregar autorización firmada hasta el miércoles', [t('2026-12-30', { T: 'autorización' })]],
   ['tr', 'Teşekkürler hocam, iyi akşamlar', []],
+  ['tr', 'Merhaba, yarınki yüzme dersi iptal oldu, haftaya görüşürüz.', [e('2026-12-29', null, { X: true })]],
+  ['en', 'Hi, tomorrow’s swimming lesson is cancelled, see you next week.', [e('2026-12-29', null, { X: true })]],
+  ['tr', 'Tamam, haftaya görüşürüz', []],
   ['en', 'Thanks so much, see you soon!', []],
 ];
 // Ayrı tutulan küme: motor yazılırken bakılmadı, ilk sonuç olduğu gibi raporlandı.

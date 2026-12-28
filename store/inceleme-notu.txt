@@ -1,0 +1,10 @@
+Pitirfam is a family planner. No account, login or demo user is needed: enter any first name on the first screen and tap "Get started".
+
+How to try it:
+1. Tap the bar at the bottom ("Type, paste or ask") and then "Try an example". The app reads a sample school message and proposes one plan and two to-dos. Tap "Add 3 items".
+2. Sharing: Family tab > "Create invite code". On a second device, tap "I have an invite code" on the first screen and paste it. No email or password is involved. The code works once and expires after 48 hours.
+3. Deleting data: Family tab > "Delete all data" removes everything from the phone and, if sharing is on, the family's records from our server.
+
+Message reading runs entirely on the device: text is parsed locally and images/PDFs use Apple's Vision framework. No personal data is sent to any third-party AI service.
+Shared plans are end-to-end encrypted on the device with the system's WebCrypto (AES-GCM) before they reach our server. The server cannot read them.
+The app has no ads, analytics, tracking or in-app purchases. Notifications are local.

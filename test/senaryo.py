@@ -23,7 +23,7 @@ async def main():
         txt=lambda g,s='#view': g.inner_text(s)
         # 1. İlk değer
         A=await phone(); taps=0
-        await A.fill('#obn','Ayşe'); await A.fill('#obp','Mert'); await A.fill('#obk','Deniz'); await tap(A,'[data-a=obkid]'); await tap(A,'button[type=submit]')
+        await A.focus('#obn'); await A.keyboard.type('Ayşe'); await A.keyboard.press('Enter'); await A.keyboard.type('Mert'); await A.keyboard.press('Enter'); await A.keyboard.type('Deniz'); await A.keyboard.press('Enter'); await W(A); T('Klavyedeki “ileri” kutudan kutuya geçer, çocuk eklenir',await A.locator('.kids .chip').count()==1); await tap(A,'button[type=submit]')
         await tap(A,'[data-a=cap]'); await paste(A,'Sayın velilerimiz, 7 Ocak Perşembe günü müze gezimiz var, otobüs 08.45’te kalkacak. Çocuklarımızın yanında su ve şapka getirmesini rica ederiz. Gezi ücreti 150 TL, 5 Ocak’a kadar lütfen.')
         n=await A.locator('.dr').count(); T('Okul mesajı tek seferde 1 plan ve 2 işe ayrılır',n==3,f'{n} kalem'); await tap(A,'[data-a=addall]')
         v=await txt(A); T('Eklenen plan hemen ana ekranda görünür','Müze gezimiz' in v and '08:45' in v); d=await A.evaluate('PF.db()'); ev=d['events'][0]; T('Tarih, saat ve çocuk doğru',ev['start']=='2027-01-07T08:45' and ev.get('child')==[d['children'][0]['id']],ev['start'])
