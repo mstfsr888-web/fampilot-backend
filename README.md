@@ -22,7 +22,7 @@ Eski FamPilot tablolarına dokunulmaz; yeni tablolar `pf_` ile başlar.
 ## Denemek
 
 ```
-cd test && node oku.test.mjs hepsi && node --test cekirdek.test.mjs
+cd test && node oku.test.mjs hepsi && node oku.test.mjs son && node oku.test.mjs zor && node --test cekirdek.test.mjs
 DATABASE_URL=postgresql://… node --test sunucu.test.mjs
 DATABASE_URL=postgresql://… python3 senaryo.py      # Playwright ve Chrome ister
 ```

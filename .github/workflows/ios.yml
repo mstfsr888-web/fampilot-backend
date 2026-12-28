@@ -15,7 +15,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 24 }
       - run: cd server && npm ci
-      - run: cd test && node oku.test.mjs hepsi && node oku.test.mjs son && node --test cekirdek.test.mjs sunucu.test.mjs
+      - run: cd test && node oku.test.mjs hepsi && node oku.test.mjs son && node oku.test.mjs zor && node --test cekirdek.test.mjs sunucu.test.mjs
   dene:
     # Kayıt notunda [ios] yazınca ya da elle çalışır.
     if: (github.event_name == 'workflow_dispatch' && inputs.is == 'yalniz-dene') || contains(github.event.head_commit.message, '[ios]')
