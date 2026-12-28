@@ -6,3 +6,4 @@ node_modules/
 __pycache__/
 app/ios/App/App/public
 app/ios/DerivedData
+*.rdb
