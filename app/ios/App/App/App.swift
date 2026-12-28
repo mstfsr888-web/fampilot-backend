@@ -8,7 +8,7 @@ struct PitirfamApp: App {
     var body: some Scene {
         WindowGroup {
             CapacitorView()
-                .ignoresSafeArea()
+                .ignoresSafeArea(.container)   // klavye alanı hariç: ekran klavyenin üstünde kalacak kadar küçülür
                 .onOpenURL { url in _ = SceneDelegateProxy.shared.handle(openURL: url) }
                 #if DEBUG
                 .task {   // yalnızca sınama: paylaşılan bir görüntüyü taklit eder
