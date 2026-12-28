@@ -19,7 +19,8 @@ jobs:
   dene:
     # Kayıt notunda [ios] yazınca ya da elle çalışır.
     if: (github.event_name == 'workflow_dispatch' && inputs.is == 'yalniz-dene') || contains(github.event.head_commit.message, '[ios]')
-    runs-on: macos-26
+    runs-on: macos-15
+    env: { DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer }
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
@@ -57,9 +58,9 @@ jobs:
   yukle:
     if: github.event_name == 'workflow_dispatch' && inputs.is == 'magazaya-yukle'
     needs: test
-    runs-on: macos-26
+    runs-on: macos-15
     timeout-minutes: 40
-    env: { KEY_ID: '${{ secrets.APPLE_KEY_ID }}', ISSUER: '${{ secrets.APPLE_ISSUER_ID }}', TEAM: '${{ secrets.APPLE_TEAM_ID }}', KEY: '${{ secrets.APPLE_KEY_P8 }}' }
+    env: { DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer, KEY_ID: '${{ secrets.APPLE_KEY_ID }}', ISSUER: '${{ secrets.APPLE_ISSUER_ID }}', TEAM: '${{ secrets.APPLE_TEAM_ID }}', KEY: '${{ secrets.APPLE_KEY_P8 }}' }
     steps:
       - name: Anahtarlar tamam mı
         run: for v in KEY_ID ISSUER TEAM KEY; do [ -n "${!v}" ] || { echo "::error::Eksik gizli değer. Settings > Secrets and variables > Actions altına APPLE_KEY_ID, APPLE_ISSUER_ID, APPLE_TEAM_ID ve APPLE_KEY_P8 ekleyin (Pıtır'dakilerin aynısı)."; exit 1; }; done
