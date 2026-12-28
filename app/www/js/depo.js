@@ -1,7 +1,7 @@
 // Veri deposu: her şey önce telefona yazılır, sonra (bağlıysa) eşitlenir.
 import { kv } from './native.js';
 const M = new Map(), subs = new Set(); let me = null, dirty = new Set(), skew = 0, saveT = null, last = null;
-export const set = { lang: null, look: 'auto', notif: null, eve: true, all: false, eveAt: '20:00' };
+export const set = { lang: null, look: 'auto', notif: null, eve: true, all: false, eveAt: '20:00', ai: null }; // ai: yapay zekâ izni (null sorulmadı)
 export const uid = p => p + '_' + [...crypto.getRandomValues(new Uint8Array(8))].map(b => (b % 36).toString(36)).join('') + Date.now().toString(36).slice(-4);
 const KIND = { event: 'events', task: 'tasks', item: 'items', member: 'members', child: 'children' };
 let cache = null;

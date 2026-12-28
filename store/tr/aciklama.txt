@@ -5,7 +5,7 @@ Pitirfam’a yapıştırın. Bir plan ve iki iş olarak ayırır, tarihini saati
 MESAJI OKUR
 • Metni yapıştırın ya da okul duyurusunun ekran görüntüsünü, fotoğrafını, PDF’ini seçin.
 • “Yarınki ders iptal” ya da “haftaya ertelendi” yazıyorsa takvimdeki planı bulup sorar.
-• Mesaj telefonunuzun içinde okunur, hiçbir yere gönderilmez.
+• Bu okuma telefonunuzun içinde yapılır ve bedavadır.
 
 YÜKÜ GÖSTERİR
 • Tahterevallideki iki kirpi, önümüzdeki yedi günün yükü kimde söyler.
@@ -13,7 +13,7 @@ YÜKÜ GÖSTERİR
 
 EŞİNİZLE PAYLAŞIR
 • Bir davet kodu gönderin, iki telefonda aynı planı görün. E-posta ya da şifre istemez.
-• Planlarınız telefonunuzda şifrelenir. Sunucuyu işleten biz bile okuyamayız.
+• Eşitlenen planlar telefonunuzda şifrelenir.
 
 HATIRLATIR
 • Planlardan bir saat önce ve akşamları yarının tek bir özetiyle.
@@ -23,6 +23,15 @@ AYRICA
 • Haftalık ve aylık görünüm, tekrar eden planlar, ortak alışveriş listesi
 • Google, Apple ve okul takvimlerini dosyadan alma ve dışa aktarma (.ics)
 • Türkçe, İspanyolca, İngilizce; koyu görünüm
+
+PİTİRFAM PREMIUM (isteğe bağlı)
+• Okul mesajlarını ve fotoğrafları yapay zekâ (Anthropic’in Claude hizmeti) okur.
+• Yardımcıya sorun ya da isteyin: planlarınızı yanıtlar, ekler, değiştirir. Her değişikliği önce siz onaylarsınız.
+• Tek abonelik ailedeki bütün telefonlarda çalışır. Ayda 200 istek.
+• Yapay zekâ yalnızca siz izin verince çalışır. O zaman okuttuğunuz mesaj ya da fotoğraf, yardımcıya sorduğunuzda da planlarınız Claude’a gönderilir. Uygulamaya yazdığınız çocuk adları yazılarda gizlenir.
+
+Aylık ya da yıllık abonelik; yıllıkta ilk 7 gün ücretsiz (30 istek). Abonelik, dönem bitmeden en az 24 saat önce iptal edilmezse kendiliğinden yenilenir ve ücret Apple hesabınızdan alınır. iPhone Ayarları › Apple hesabınız › Abonelikler bölümünden iptal edebilirsiniz.
+Kullanım koşulları: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 
 Reklam yok, izleme yok, hesap yok. Bütün verilerinizi istediğiniz an silebilirsiniz.
 

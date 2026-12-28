@@ -31,7 +31,7 @@
 	<key>LSApplicationCategoryType</key>
 	<string>public.app-category.productivity</string>
 	<key>NSCameraUsageDescription</key>
-	<string>Take a photo of a school notice to turn it into plans. The photo stays on your phone.</string>
+	<string>Take a photo of a school notice to turn it into plans.</string>
 	<key>CFBundleDocumentTypes</key>
 	<array>
 		<dict>

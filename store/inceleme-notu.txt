@@ -5,6 +5,13 @@ How to try it:
 2. Sharing: Family tab > "Create invite code". On a second device, tap "I have an invite code" on the first screen and paste it. No email or password is involved. The code works once and expires after 48 hours.
 3. Deleting data: Family tab > "Delete all data" removes everything from the phone and, if sharing is on, the family's records from our server.
 
-Message reading runs entirely on the device: text is parsed locally and images/PDFs use Apple's Vision framework. No personal data is sent to any third-party AI service.
-Shared plans are end-to-end encrypted on the device with the system's WebCrypto (AES-GCM) before they reach our server. The server cannot read them.
-The app has no ads, analytics, tracking or in-app purchases. Notifications are local.
+Free version: message reading runs entirely on the device. Text is parsed locally and images/PDFs use Apple's Vision framework.
+
+Pitirfam Premium (auto-renewable subscription, monthly or yearly with a 7-day free trial):
+4. Family tab > "See Premium" shows both products, the price, the renewal terms, "Restore purchase", the terms of use and the privacy policy. One subscription is shared by the phones of one family that are connected with an invite code.
+5. After the purchase the app asks for permission before anything is sent to a third-party AI. The screen names the provider (Anthropic, Claude) and lists what is sent. With "Not now" nothing is sent. The permission can be withdrawn on the Family tab ("Allow AI").
+6. With permission: paste a message and tap "Read with AI", or tap the chat button at the bottom right and ask "Who's doing what this week?". The assistant only proposes changes; the user taps "Apply".
+Requests go from our server to Anthropic's API. Our server does not store the message, photo or chat. The family has 200 AI requests a month (30 in the trial).
+
+Synced plans are end-to-end encrypted on the device with the system's WebCrypto (AES-GCM) before they reach our server. The server cannot read them.
+The app has no ads, analytics or tracking. Notifications are local.

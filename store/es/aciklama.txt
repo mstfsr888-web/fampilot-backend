@@ -5,7 +5,7 @@ Pégalo en Pitirfam. Lo separa en un plan y dos tareas, pone fecha y hora, propo
 LEE EL MENSAJE
 • Pega el texto o elige una captura, una foto o el PDF de la circular.
 • Si pone «se cancela la clase de mañana» o «se aplaza al jueves», busca el plan en tu calendario y te pregunta.
-• El mensaje se lee dentro de tu teléfono. No se envía a ningún sitio.
+• Esta lectura se hace dentro de tu teléfono y es gratis.
 
 ENSEÑA LA CARGA
 • Dos erizos en un balancín te dicen quién carga más en los próximos siete días.
@@ -13,7 +13,7 @@ ENSEÑA LA CARGA
 
 SE COMPARTE EN PAREJA
 • Envía un código y ved el mismo plan en los dos móviles. Sin correo ni contraseña.
-• Los planes se cifran en tu móvil. Ni nosotros podemos leerlos.
+• Los planes se sincronizan cifrados desde tu móvil.
 
 AVISA
 • Una hora antes de cada plan y con un único resumen por la noche.
@@ -23,6 +23,15 @@ Y ADEMÁS
 • Vista de semana y de mes, planes que se repiten, lista de la compra compartida
 • Importa y exporta calendarios de Google, Apple o del cole (.ics)
 • Español, inglés y turco; modo oscuro
+
+PITIRFAM PREMIUM (opcional)
+• La IA (Claude, de Anthropic) lee los mensajes y las fotos del cole.
+• Pregunta al asistente: responde según vuestros planes, los añade y los cambia. Tú apruebas cada cambio.
+• Una sola suscripción para todos los móviles de la familia. 200 consultas al mes.
+• La IA solo funciona si la permites. Entonces se envían a Claude el mensaje o la foto que le das a leer y, cuando preguntas al asistente, tus planes. Los nombres de los niños que has puesto se ocultan en los textos.
+
+Suscripción mensual o anual; los 7 primeros días de la anual son gratis (30 consultas). La suscripción se renueva sola y se cobra en tu cuenta de Apple si no la cancelas al menos 24 horas antes de que acabe el periodo. Puedes cancelarla en Ajustes › tu cuenta de Apple › Suscripciones.
+Condiciones de uso: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 
 Sin anuncios, sin rastreo, sin cuenta. Puedes borrar todos tus datos cuando quieras.
 
