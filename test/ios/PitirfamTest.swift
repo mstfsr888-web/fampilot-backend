@@ -11,7 +11,7 @@ final class PitirfamTest: XCTestCase {
     func testA_IlkKullanim() {
         app.launch()
         let ad = app.webViews.textFields["Adın"].firstMatch
-        XCTAssertTrue(ad.waitForExistence(timeout: 60), "karşılama ekranı"); sleep(1); shot("1-karsilama")
+        XCTAssertTrue(ad.waitForExistence(timeout: 60), "karşılama ekranı"); sleep(3); shot("1-karsilama")
         ad.tap(); ad.typeText("Ayse\n"); sleep(1)   // klavyedeki “ileri” eşin adına geçmeli
         let es = app.webViews.textFields["Eşinin adı (varsa)"].firstMatch; XCTAssertTrue(es.exists, "karşılama erken bitmedi"); es.typeText("Mert\n"); sleep(1)
         app.webViews.textFields["Çocuğun adı"].firstMatch.typeText("Deniz\n"); sleep(1); shot("2-klavye"); XCTAssertTrue(btn("Deniz").exists, "çocuk eklendi")
@@ -28,7 +28,9 @@ final class PitirfamTest: XCTestCase {
         XCTAssertTrue(btn("Sıradaki bildirimler").exists, "bildirimler açık")
         app.terminate(); app.launch(); XCTAssertTrue(el("Müze gezimiz").waitForExistence(timeout: 40), "kapatıp açınca duruyor")
         btn("Yaz, yapıştır").tap(); let k = app.webViews.textViews.firstMatch; XCTAssertTrue(k.waitForExistence(timeout: 10)); k.tap(); k.typeText("Yarin 16:30 Deniz dis hekimi"); sleep(1); shot("7-klavye-yakala")
-        XCTAssertTrue(btn("Ekle").firstMatch.isHittable, "klavye açıkken ekle düğmesi görünüyor")
+        let e = app.webViews.buttons["Ekle"].firstMatch, t = app.keyboards.firstMatch; XCTAssertTrue(e.exists && t.exists, "ekle düğmesi ve klavye var")
+        XCTAssertLessThanOrEqual(e.frame.maxY, t.frame.minY + 1, "ekle düğmesi klavyenin üstünde"); XCTAssertTrue(e.isHittable)
+        e.tap(); XCTAssertTrue(el("Dis hekimi").waitForExistence(timeout: 10), "klavye açıkken eklendi"); sleep(1); shot("9-klavye-sonrasi")
     }
 
     // WhatsApp'tan “Paylaş › Pitirfam” ile gelen ekran görüntüsü

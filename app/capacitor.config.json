@@ -5,5 +5,5 @@
   "zoomEnabled": false,
   "loggingBehavior": "debug",
   "ios": { "contentInset": "never", "allowsLinkPreview": false },
-  "plugins": { "SystemBars": { "initialViewportFitValueHint": "cover" }, "Keyboard": { "resize": "native" }, "LocalNotifications": { "presentationOptions": ["banner", "sound", "list"] } }
+  "plugins": { "SystemBars": { "initialViewportFitValueHint": "cover" }, "Keyboard": { "resize": "none" }, "LocalNotifications": { "presentationOptions": ["banner", "sound", "list"] } }
 }

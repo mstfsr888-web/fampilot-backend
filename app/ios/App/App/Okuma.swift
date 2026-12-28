@@ -23,8 +23,9 @@ enum Okuma {
     private static func duz(_ m: String) -> [Satir] { m.components(separatedBy: "\n").map { Satir(t: $0, x: 0, y: 0, w: 0, h: 0) } }
 
     static func gorsel(_ g: CGImage, yon: CGImagePropertyOrientation = .up, dil: String) throws -> [Satir] {
-        let i = VNRecognizeTextRequest(); i.recognitionLevel = .accurate; i.usesLanguageCorrection = true
+        let i = VNRecognizeTextRequest(); i.recognitionLevel = .accurate
         let var_ = (try? i.supportedRecognitionLanguages()) ?? []
+        i.usesLanguageCorrection = var_.contains { $0.hasPrefix(dil) }   // eski iOS Türkçe bilmez; başka dilin sözlüğüyle düzeltmesin
         let ist = [dil, "en", "es", "tr"].compactMap { d in var_.first { $0.hasPrefix(d) } }
         if !ist.isEmpty { i.recognitionLanguages = ist.reduce(into: []) { if !$0.contains($1) { $0.append($1) } } }
         try VNImageRequestHandler(cgImage: g, orientation: yon, options: [:]).perform([i])
