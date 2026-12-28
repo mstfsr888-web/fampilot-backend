@@ -51,7 +51,7 @@ Bedava sürüm yapay zekâ kullanmaz. Premium'da mesaj ve fotoğrafı Claude oku
 ## Denemek
 
 ```
-cd test && node oku.test.mjs hepsi && node --test cekirdek.test.mjs
+cd test && node oku.test.mjs hepsi && node oku.test.mjs son && node oku.test.mjs zor && node --test cekirdek.test.mjs
 node --test yapay.test.mjs
 DATABASE_URL=postgresql://… node --test sunucu.test.mjs premium.test.mjs   # sahte App Store ve sahte Claude ile
 DATABASE_URL=postgresql://… node premium-senaryo.mjs   # Playwright ister
