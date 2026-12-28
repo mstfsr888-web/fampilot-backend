@@ -1,0 +1,79 @@
+name: iPhone paketi
+on:
+  workflow_dispatch:
+    inputs:
+      is: { description: 'Ne yapılsın?', type: choice, options: [magazaya-yukle, yalniz-dene], default: magazaya-yukle }
+  push: { branches: [main, pitirfam] }
+permissions: { contents: write }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services: { postgres: { image: 'postgres:16', env: { POSTGRES_PASSWORD: fam, POSTGRES_USER: fam, POSTGRES_DB: pitirfam_test }, ports: ['5432:5432'], options: '--health-cmd pg_isready --health-interval 5s --health-retries 10' } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: cd server && npm ci
+      - run: cd test && node oku.test.mjs hepsi && node oku.test.mjs son && node --test cekirdek.test.mjs sunucu.test.mjs
+  dene:
+    # Kayıt notunda [ios] yazınca ya da elle çalışır.
+    if: (github.event_name == 'workflow_dispatch' && inputs.is == 'yalniz-dene') || contains(github.event.head_commit.message, '[ios]')
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: cd app && npm ci && npm run sync
+      - name: Görüntü ve PDF okuma (Mac)
+        id: okuma
+        continue-on-error: true
+        run: |
+          cp test/ios/mesaj.png /tmp/pf-mesaj.png
+          swiftc -O -o okuma app/ios/App/App/Okuma.swift test/ios/main.swift
+          ./okuma test/ios/mesaj.png tr > m.json; node test/ios/okuma-denetle.mjs m.json tr "event 2027-01-14 14:00" "task 2027-01-08" "event 2027-01-01"
+          ./okuma test/ios/bulten.pdf en > b.json; node test/ios/okuma-denetle.mjs b.json en "event 2027-01-15" "task 2027-01-08"
+      - name: Simülatörde ilk kullanım
+        id: dene
+        continue-on-error: true
+        run: |
+          gem list -i xcodeproj > /dev/null || sudo gem install xcodeproj; ruby scripts/ios-test.rb; mkdir -p cikti /tmp/pf
+          U=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print([x['udid'] for k in sorted(d) for x in d[k] if 'iOS' in k and x['name']=='iPhone 17 Pro Max'][-1])")
+          set -o pipefail
+          xcodebuild test -project app/ios/App/App.xcodeproj -scheme PitirfamTest -destination "platform=iOS Simulator,id=$U" -derivedDataPath dd -resultBundlePath cikti/s.xcresult 2>&1 | tee cikti/dene.txt | grep -E "error:|Test Case|Executed|BUILD|TEST" || { tail -40 cikti/dene.txt; exit 1; }
+      - name: Mağaza arşivi derleniyor mu (imzasız)
+        id: arsiv
+        continue-on-error: true
+        run: |
+          xcodebuild archive -quiet -project app/ios/App/App.xcodeproj -scheme App -destination 'generic/platform=iOS' -archivePath pf.xcarchive CODE_SIGNING_ALLOWED=NO > cikti/arsiv.txt 2>&1 || { grep -E "error" cikti/arsiv.txt; tail -30 cikti/arsiv.txt; exit 1; }
+          A=pf.xcarchive/Products/Applications/App.app; { plutil -p "$A/Info.plist"; ls "$A" "$A/public" "$A/tr.lproj" "$A/es.lproj"; du -sh "$A"; } | tee cikti/arsiv-icerik.txt
+      - name: Sonuçları sakla
+        if: always()
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: cp /tmp/pf/*.png cikti/ 2>/dev/null; zip -qr deneme-ios.zip cikti -x '*.xcresult/*' && gh release create "deneme-${{ github.run_number }}" deneme-ios.zip --prerelease --target "$GITHUB_SHA" --title "iPhone denemesi ${{ github.run_number }}" --notes "Otomatik üretildi."
+      - if: steps.dene.outcome == 'failure' || steps.arsiv.outcome == 'failure' || steps.okuma.outcome == 'failure'
+        run: exit 1
+  yukle:
+    if: github.event_name == 'workflow_dispatch' && inputs.is == 'magazaya-yukle'
+    needs: test
+    runs-on: macos-26
+    timeout-minutes: 40
+    env: { KEY_ID: '${{ secrets.APPLE_KEY_ID }}', ISSUER: '${{ secrets.APPLE_ISSUER_ID }}', TEAM: '${{ secrets.APPLE_TEAM_ID }}', KEY: '${{ secrets.APPLE_KEY_P8 }}' }
+    steps:
+      - name: Anahtarlar tamam mı
+        run: for v in KEY_ID ISSUER TEAM KEY; do [ -n "${!v}" ] || { echo "::error::Eksik gizli değer. Settings > Secrets and variables > Actions altına APPLE_KEY_ID, APPLE_ISSUER_ID, APPLE_TEAM_ID ve APPLE_KEY_P8 ekleyin (Pıtır'dakilerin aynısı)."; exit 1; }; done
+      - uses: actions/checkout@v4
+      - name: Uygulamadaki sunucu ayakta mı
+        run: U=$(sed -n "s/^export const API = '\(.*\)';/\1/p" app/www/js/config.js); curl -fsS --max-time 20 "$U/health" | grep -q '"service":"pitirfam"' || { echo "::error::$U yanıt vermiyor. Önce sunucuyu Railway'de yayınlayın, yoksa Apple incelemesinde eş daveti çalışmaz."; exit 1; }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: cd app && npm ci && npm run sync
+      - name: Paketle ve App Store Connect'e yükle
+        run: |
+          K="$RUNNER_TEMP/anahtar.p8"; printf '%s\n' "$KEY" > "$K"
+          A=(-allowProvisioningUpdates -authenticationKeyPath "$K" -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER")
+          xcodebuild archive -quiet -project app/ios/App/App.xcodeproj -scheme App -destination 'generic/platform=iOS' -archivePath pf.xcarchive CODE_SIGNING_ALLOWED=NO CURRENT_PROJECT_VERSION=${{ github.run_number }}
+          printf '<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd"><plist version="1.0"><dict><key>method</key><string>app-store-connect</string><key>destination</key><string>upload</string><key>teamID</key><string>%s</string><key>signingStyle</key><string>automatic</string><key>manageAppVersionAndBuildNumber</key><false/></dict></plist>' "$TEAM" > yukle.plist
+          xcodebuild -exportArchive -archivePath pf.xcarchive -exportOptionsPlist yukle.plist -exportPath cikti "${A[@]}"; rm -f "$K"
+      - run: echo "Paket App Store Connect'e yüklendi. 10-30 dakika içinde TestFlight sekmesinde görünür." >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,9 @@
+{
+  "appId": "com.pitirfam.app",
+  "appName": "Pitirfam",
+  "webDir": "www",
+  "zoomEnabled": false,
+  "loggingBehavior": "debug",
+  "ios": { "contentInset": "never", "allowsLinkPreview": false },
+  "plugins": { "SystemBars": { "initialViewportFitValueHint": "cover" }, "Keyboard": { "resize": "native" }, "LocalNotifications": { "presentationOptions": ["banner", "sound", "list"] } }
+}

@@ -1,0 +1,28 @@
+{
+ "sourceLanguage": "en",
+ "version": "1.0",
+ "strings": {
+  "NSCameraUsageDescription": {
+   "localizations": {
+    "tr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Okul duyurusunun fotoğrafını çekip plana çevirmek için. Fotoğraf telefonunda kalır."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Para fotografiar una circular del cole y convertirla en planes. La foto se queda en tu móvil."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Take a photo of a school notice to turn it into plans. The photo stays on your phone."
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,7 +1,4 @@
-node_modules
-dist
-.env
-*.log
-.git
-client
-web-demo
+**
+!server/package.json
+!server/package-lock.json
+!server/sunucu.js

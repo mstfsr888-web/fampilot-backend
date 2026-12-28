@@ -1,0 +1,27 @@
+// “Yarın ne var?”, “Yüzme ne zaman?”, “Deniz’i kim alıyor?” sorularını takvimden, telefonda yanıtlar.
+import { addDays, dow, weekStart, dayEvents, nextOccurrence } from './tarih.js'; import { fold, CONCEPTS, read } from './oku.js'; import { t } from './metin.js';
+const STOP = new Set('ne zaman kim kimde kimin sorumlu var mi mu yapiyor yapacak aliyor alacak alir goturuyor goturecek birakiyor gun gunu saat kacta kac when is the what whats who whos who’s picking picks pick up up taking takes doing does responsible for at time are we our my a an on in to cuando es el la los las quien que hora tiene de del recoge lleva hace encarga se esta hay a nos toca plan bu hafta yarin bugun of has have from next'.split(' '));
+export function answer(txt, d, ctx, fmtDay) {
+  const f = fold(txt).trim(), T0 = ctx.now.slice(0, 10); if (f.length > 120 || /\n/.test(f)) return null;
+  const Q = /\?\s*$|^(?:ne |kim|hangi|kac|what|who|when|which|do we|is there|are there|que |quien|cuando|a que|cual|hay algo|¿)|\b(?:ne var|neler var|ne zaman|kimde|kim (?:al|got|bir|yap|ilgil|sorumlu)|kacta|ne yapiyoruz|planlar ne|whats on|what's on)\b/.test(f); if (!Q) return null;
+  if (/\b(?:alir misin|alabilir misin|yapar misin|hatirlatir misin|ekler misin|can you|could you|puedes|podrias)\b/.test(f)) return null; const q = f.replace(/[¿?!.,]/g, ' ');
+  // alışveriş ve işler
+  if (/\b(?:ne al(?:acagiz|inacak|mam|mali)|alisveris|shopping|to buy|la compra|que (?:hay que )?comprar|falta comprar)\b/.test(q)) { const l = d.items.filter(i => !i.done); return { text: l.length ? t('a_shop') : t('empty_shop'), items: l }; }
+  if (/\b(?:is(?:ler)?(?: var| kaldi|im)|yapilacak|to-?dos?|tasks?|tareas?|pendiente|ne (?:is|yapmam|yapacag)|left to do|need to do)\b/.test(q)) { const l = d.tasks.filter(x => !x.done).sort((a, b) => (a.due || '9').localeCompare(b.due || '9')); return { text: l.length ? t('a_tasks', { n: l.length }) : t('empty_tasks'), tasks: l }; }
+  const whoQ = /\b(?:kim|kimde|kimin|who|whos|who's|quien)\b/.test(q), whenQ = /\b(?:ne zaman|kacta|saat kac|when|what time|cuando|a que hora)\b/.test(q);
+  const items = read(txt.replace(/\?/g, ''), { ...ctx, children: d.children, members: d.members }), when = items.find(i => i.date);
+  let from = null, to = null, name = '';
+  if (/\b(?:gelecek|onumuzdeki|next|proxima|que viene)\b.*\b(?:hafta|week|semana)|\b(?:hafta|week|semana)\b.*\b(?:que viene|proxima)\b|\bhaftaya\b(?! (?:pzt|paz|sal|car|per|cum))/.test(q) && !/hafta ?sonu|weekend/.test(q)) { from = addDays(weekStart(T0), 7); to = addDays(from, 6); name = t('next_week'); }
+  else if (/hafta ?sonu|weekend|fin de semana/.test(q)) { from = dow(T0) === 0 ? T0 : addDays(T0, 6 - dow(T0)); to = dow(from) === 0 ? from : addDays(from, 1); name = t('the_weekend'); }
+  else if (/\b(?:bu )?hafta(?:ki)?\b|\b(?:this )?week\b|\besta semana\b/.test(q) && !/her hafta|every week/.test(q)) { from = T0; to = addDays(weekStart(T0), 6); if (to === T0 || dow(T0) === 6) to = addDays(T0, 6); name = t('the_week'); }
+  else if (/\b(?:bugun|today|hoy|bu aksam|tonight)\b/.test(q)) { from = to = T0; name = t('today'); } else if (when) { from = to = when.date; name = fmtDay(when.date); }
+  const words = q.split(/[\s'-]+/).map(w => w.replace(/s$/, '')).filter(w => w.length > 2 && !STOP.has(w) && !STOP.has(w + 's') && !/^(?:pazartesi|sali|carsamba|persembe|cuma|cumartesi|pazar|monday|tuesday|wednesday|thursday|friday|saturday|sunday|lune|marte|miercole|jueve|vierne|sabado|domingo|ocak|subat|mart|nisan|mayis|haziran|temmuz|agustos|eylul|ekim|kasim|aralik|hafta|week|semana|manana|tomorrow|sonu|weekend|fin|lista|olacak|oluyor)$/.test(w));
+  const con = CONCEPTS.find(c => c.re.test(q)); const kids = d.children.filter(c => new RegExp(`(?<![a-z])${fold(c.name)}`).test(q)), kidW = kids.map(k => fold(k.name));
+  const hit = e => { const h = fold(e.title); return (con && (e.concept === con.id || con.re.test(h))) || words.some(w => !kidW.some(k => w.startsWith(k)) && w.length > 3 && h.includes(w.slice(0, Math.max(4, w.length - 2)))); };
+  if ((whenQ || whoQ) && (con || words.length)) { let ev = d.events.filter(e => (hit(e) || (!con && kids.length && words.every(w => kidW.some(k => w.startsWith(k))) && e.child?.some(c => kids.some(k => k.id === c)))) && (!kids.length || !e.child?.length || e.child.some(c => kids.some(k => k.id === c)))).map(e => ({ e, day: nextOccurrence(e, from || T0, from ? 1 : 370) })).filter(x => x.day).sort((a, b) => (a.day + a.e.start.slice(11)).localeCompare(b.day + b.e.start.slice(11)));
+    if (ev.length) { const x = ev[0], own = d.members.find(m => m.id === x.e.owner); return { text: whoQ ? (own ? t('a_who', { t: x.e.title, ad: own.name }) : t('a_who_none', { t: x.e.title })) : t('a_when', { t: x.e.title, d: fmtDay(x.day) + (x.e.allDay ? '' : ', ' + x.e.start.slice(11, 16)) }), days: [[x.day, [{ ...x.e, day: x.day, time: x.e.allDay ? null : x.e.start.slice(11, 16) }]]] }; }
+    if (!from) return { text: t('a_notfound', { t: txt.replace(/[?¿]/g, '').trim() }) }; }
+  if (!from) return { text: t('a_help') };
+  const days = []; let n = 0; for (let x = from; x <= to; x = addDays(x, 1)) { let l = dayEvents(d.events, x); if (kids.length) l = l.filter(e => e.child?.some(c => kids.some(k => k.id === c))); if (l.length) { days.push([x, l]); n += l.length; } }
+  const tasks = d.tasks.filter(k => !k.done && k.due && k.due >= from && k.due <= to); return { text: n ? t('a_list', { d: name, n }) : t('a_none', { d: name }), days, tasks: tasks.length ? tasks : undefined };
+}

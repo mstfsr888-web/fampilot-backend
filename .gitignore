@@ -1,0 +1,8 @@
+node_modules/
+*.p8
+*.p12
+.env
+.DS_Store
+__pycache__/
+app/ios/App/App/public
+app/ios/DerivedData

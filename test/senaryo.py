@@ -1,0 +1,88 @@
+# Ebeveyn senaryoları: iPhone boyutunda tarayıcı, gerçek eşitleme sunucusu, iki ayrı telefon.
+import asyncio, sys, subprocess, json, os, re
+from playwright.async_api import async_playwright
+KOK=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); P,SP=8766,4320; AX=os.environ.get('AXE'); R=[]
+def T(ad,ok,not_=''): R.append((ad,bool(ok),not_)); print(('GEÇTİ ' if ok else 'KALDI ')+ad+(' | '+str(not_) if not_ else ''))
+async def main():
+    web=subprocess.Popen([sys.executable,'-m','http.server',str(P),'-d',KOK+'/app/www'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+    srv=subprocess.Popen(['node',KOK+'/server/sunucu.js'],env={**os.environ,'PORT':str(SP)},stdout=subprocess.DEVNULL)
+    await asyncio.sleep(1.2); errs=[]
+    try:
+      async with async_playwright() as p:
+        b=await p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
+        async def phone(lang='tr-TR',tz='Europe/Istanbul',w=390,h=844,now='2026-12-28T12:10:00',dark=False):
+            c=await b.new_context(viewport={'width':w,'height':h},device_scale_factor=2,locale=lang,timezone_id=tz,has_touch=True,is_mobile=True,bypass_csp=True,color_scheme='dark' if dark else 'light',permissions=['clipboard-read','clipboard-write'])
+            await c.add_init_script(f'window.PF_API="http://localhost:{SP}"'); g=await c.new_page(); g.on('pageerror',lambda e: errs.append(str(e))); g.on('console',lambda m: errs.append(m.text) if m.type=='error' and 'Failed to load resource' not in m.text else None)
+            if now: await g.clock.install(time=__import__('datetime').datetime.fromisoformat(now+'+03:00' if tz=='Europe/Istanbul' else now+'+01:00')); 
+            await g.goto(f'http://localhost:{P}/'); await g.wait_for_selector('#obn'); return g
+        W=lambda g,ms=350: g.clock.run_for(ms)
+        async def tap(g,s): await g.click(s); await W(g)
+        async def paste(g,x):
+            if not await g.query_selector('#ct'): await tap(g,'[data-a=cap]')
+            await g.fill('#ct',x); await W(g,400)
+        txt=lambda g,s='#view': g.inner_text(s)
+        # 1. İlk değer
+        A=await phone(); taps=0
+        await A.fill('#obn','Ayşe'); await A.fill('#obp','Mert'); await A.fill('#obk','Deniz'); await tap(A,'[data-a=obkid]'); await tap(A,'button[type=submit]')
+        await tap(A,'[data-a=cap]'); await paste(A,'Sayın velilerimiz, 7 Ocak Perşembe günü müze gezimiz var, otobüs 08.45’te kalkacak. Çocuklarımızın yanında su ve şapka getirmesini rica ederiz. Gezi ücreti 150 TL, 5 Ocak’a kadar lütfen.')
+        n=await A.locator('.dr').count(); T('Okul mesajı tek seferde 1 plan ve 2 işe ayrılır',n==3,f'{n} kalem'); await tap(A,'[data-a=addall]')
+        v=await txt(A); T('Eklenen plan hemen ana ekranda görünür','Müze gezimiz' in v and '08:45' in v); d=await A.evaluate('PF.db()'); ev=d['events'][0]; T('Tarih, saat ve çocuk doğru',ev['start']=='2027-01-07T08:45' and ev.get('child')==[d['children'][0]['id']],ev['start'])
+        T('Üç kalemin de bir sorumlusu var',all(x.get('owner') for x in d['events']+d['tasks'])); own=[x['owner'] for x in d['events']+d['tasks']]; T('Yük iki ebeveyne dağıtılmış',len(set(own))==2)
+        # 2. yanlışı düzeltmek
+        await paste(A,'Yarın Ela’nın doğum günü 15:00'); await A.fill('.dr input[type=date]','2027-01-02'); await W(A); await tap(A,'[data-a=addall]'); T('Taslakta tarih değiştirilebilir',any(e['start']=='2027-01-02T15:00' for e in (await A.evaluate('PF.db()'))['events']))
+        # 3. tekrar
+        await paste(A,'Her salı ve perşembe 17:00-18:00 Deniz yüzme'); await tap(A,'[data-a=addall]'); await tap(A,'nav [data-k=week]'); await tap(A,'[data-a=mv][data-n="1"]'); v=await txt(A); T('Haftalık yüzme gelecek hafta da takvimde',v.count('Yüzme')==2,v.count('Yüzme'))
+        await tap(A,'#d2027-01-05 ~ .row >> nth=0'); await tap(A,'[data-a=delrec]'); await tap(A,'[data-a=del1]'); v=await txt(A); T('Yalnızca o günkü ders silinir',v.count('Yüzme')==1); await tap(A,'[data-a=undo]'); T('Silme geri alınır',(await txt(A)).count('Yüzme')==2)
+        # 4. iptal ve erteleme mesajı
+        await paste(A,'Yarınki yüzme dersi iptal oldu'); m=await txt(A,'#cb'); T('İptal mesajı takvimdeki dersi bulur','Yüzme' in m and 'iptal mi oldu' in m); await tap(A,'[data-a=docancel]'); y=(await A.evaluate('PF.db()'))['events']; T('Yalnızca yarınki ders kalkar',any(e.get('skip')==['2026-12-29'] for e in y))
+        await paste(A,'Müze gezisi 14 Ocak Perşembe gününe ertelendi'); await tap(A,'[data-a=domove]'); T('Erteleme mesajı planı yeni güne taşır, saati korur',any(e['start']=='2027-01-14T08:45' for e in (await A.evaluate('PF.db()'))['events']))
+        # 5. sorular
+        for q,w in [('Yüzme ne zaman?','17:00'),('Bu hafta ne var?','Bu hafta'),('Ne alacağız?','Liste boş')]:
+            await paste(A,q); T(f'Soru: {q}',w in await txt(A,'#cb'),(await txt(A,'#cb')).split('\n')[0]); await tap(A,'.sh [data-a=shut]')
+        # 6. alışveriş ve iş
+        await paste(A,'süt, ekmek ve bez al'); await tap(A,'[data-a=addall]'); T('Alışveriş listesine üç kalem düşer',await A.locator('[data-a=delitem]').count()==3); await tap(A,'.ck >> nth=0'); await tap(A,'[data-a=clearshop]'); T('Alınan ürün temizlenir',await A.locator('[data-a=delitem]').count()==2)
+        await tap(A,'[data-a=seg][data-k=todo]'); c0=len([k for k in (await A.evaluate('PF.db()'))['tasks'] if not k.get('done')]); await tap(A,'.ck >> nth=0'); await tap(A,'[data-a=undo]'); c1=len([k for k in (await A.evaluate('PF.db()'))['tasks'] if not k.get('done')]); T('Yanlışlıkla bitirilen iş geri alınır',c0==c1)
+        # 7. kapat aç
+        await W(A,400); await A.reload(); await A.wait_for_selector('nav'); T('Kapatıp açınca her şey yerinde',len((await A.evaluate('PF.db()'))['events'])==3)
+        # 8. eşle paylaşma
+        await tap(A,'nav [data-k=family]'); await tap(A,'[data-a=invite]'); await A.wait_for_selector('.code',timeout=15000); code=await txt(A,'.code'); await tap(A,'[data-a=sharecode]')
+        M=await phone(lang='tr-TR'); await tap(M,'[data-a=joinsheet]'); await M.fill('#jc','ABCD-EFGH'); await tap(M,'[data-a=join]'); T('Eksik kod anlaşılır biçimde söylenir','12 karakter' in await txt(M,'#sheet'))
+        await M.fill('#jc','2345-6789-ABCD'); await M.click('[data-a=join]'); await M.wait_for_selector('.sh .bad:has-text("bulunamadı")',timeout=15000); T('Yanlış kod ne yapılacağını söyler','yeni kod iste' in await txt(M,'#sheet'))
+        await M.fill('#jc',f'Ailemizin planları… Kod: {code} (48 saat)'); await M.click('[data-a=join]'); await M.wait_for_selector('[data-a=iam]',timeout=15000); await tap(M,'[data-a=iam]:has-text("Mert")'); dm=await M.evaluate('PF.db()'); T('Eş kayıt olmadan katılır, aynı planları görür',len(dm['events'])==3 and len(dm['members'])==2 and 'Müze' in await txt(M) or 'Pazartesi' in await txt(M),f"{len(dm['events'])} plan"); T('Katılan kişi Mert olarak tanınır',any(m['id']==dm['me'] and m['name']=='Mert' for m in dm['members']))
+        async def sync(*gs):
+            for g in gs: await g.evaluate('PF.S.sync()'); await asyncio.sleep(.25); await W(g,100)
+        await paste(M,'Cuma 18:00 veli toplantısı'); await tap(M,'[data-a=addall]'); await sync(M,A); T('Eş katılınca davet ekranı kapanıp haber verir',await A.locator('.sh').count()==0 and 'Eşin katıldı' in await txt(A,'#toast')); T('Eşin eklediği plan diğer telefonda',any('Veli' in e['title'] for e in (await A.evaluate('PF.db()'))['events']))
+        await M.context.set_offline(True); await paste(M,'Yarın çöp poşeti almayı unutma'); await tap(M,'[data-a=addall]'); await sync(M); n1=len((await M.evaluate('PF.db()'))['tasks']); await M.context.set_offline(False); await sync(M,A); T('İnternetsiz eklenen iş, bağlantı gelince karşıya geçer',len((await A.evaluate('PF.db()'))['tasks'])==n1,f'{n1} iş')
+        # 9. denge
+        for i in range(4): await A.evaluate(f"PF.D.put({{id:'t_yuk{i}x',k:'task',title:'İş {i}',due:'2026-12-30',owner:PF.D.getMe()}})")
+        await tap(A,'nav [data-k=today]'); T('Yük bir taraftaysa söylenir','Ayşe tarafında' in await txt(A)); await tap(A,'[data-a=balance]'); await tap(A,'[data-a=give] >> nth=0'); await tap(A,'.sh [data-a=shut]'); await sync(A,M); T('Devredilen iş eşin telefonunda onun üstünde',any(t['id'].startswith('t_yuk') and t['owner']==dm['me'] for t in (await M.evaluate('PF.db()'))['tasks']))
+        # 10. takvim dosyası
+        x=await A.evaluate("import('./js/ics.js').then(m=>m.toIcs(PF.db().events,'x'))"); T('Takvim .ics olarak dışa aktarılır',x.count('BEGIN:VEVENT')==len((await A.evaluate('PF.db()'))['events']))
+        # 11. zararlı metin
+        await paste(A,'<img src=x onerror="window.KOTU=1"> yarın 10:00'); await tap(A,'[data-a=addall]'); await tap(A,'nav [data-k=week]'); T('Mesajdaki kod parçası çalışmaz',not await A.evaluate('window.KOTU'))
+        # 12. bildirim planı
+        nx=await A.evaluate("import('./js/bildirim.js').then(m=>m.plan(PF.db(),PF.D.set,'2026-12-28T12:10'))"); T('Yarın için akşam özeti hazır',any(z['at']=='2026-12-28T20:00' for z in nx),nx[0]['title'] if nx else '')
+        # 13. telefonu ayır, her şeyi sil
+        await tap(A,'nav [data-k=family]'); await tap(A,'[data-a=wipe]'); await A.click('[data-a=wipe2]'); await A.wait_for_selector('#obn',timeout=8000); await sync(M); T('Hesap ve veriler uygulamadan silinir; eşin telefonu anlaşılır uyarı alır',(await M.evaluate('PF.S.state.err'))=='e_out')
+        # 14. tek ebeveyn
+        S=await phone(); await S.fill('#obn','Can'); await tap(S,'button[type=submit]'); await paste(S,'yarın 9’da diş hekimi'); T('Tek ebeveyne “kim” sorusu sorulmaz',await S.locator('.whos').count()==0); await tap(S,'[data-a=addall]'); await S.screenshot(path='/tmp/tek.png')
+        # 15. diller, küçük ekran, büyük yazı, gece, erişilebilirlik
+        bad=[]; ax=[]
+        for lang,tz,w,dark,fs,msg in [('tr-TR','Europe/Istanbul',320,False,16,'Perşembe 10:00 veli toplantısı. Yanlarında su getirsinler.'),('es-ES','Europe/Madrid',390,True,16,'El jueves a las 10:00 reunión de padres. Traed agua.'),('en-GB','Europe/London',320,True,21,'Parents evening Thursday 10:00. Please bring water.')]:
+            g=await phone(lang,tz,w,700,dark=dark); await g.add_style_tag(content=f'html{{font-size:{fs}px!important}}'); 
+            async def chk(ad):
+                o=await g.evaluate('''()=>{const W=innerWidth,r=[];if(document.documentElement.scrollWidth>W+1)r.push('sayfa '+document.documentElement.scrollWidth);for(const e of document.querySelectorAll('button,label,h1,h2,input,select')){const b=e.getBoundingClientRect();if(!b.width||e.closest('.tools,.fil,.scene')||getComputedStyle(e).opacity=='0')continue;if(b.right>W+1||b.left<-1)r.push((e.innerText||e.id).slice(0,20)+' '+Math.round(b.left)+'-'+Math.round(b.right));if(e.tagName=='BUTTON'&&(b.height<40||b.width<36))r.push('küçük '+(e.innerText||e.dataset.a).slice(0,20)+' '+Math.round(b.width)+'x'+Math.round(b.height))}return r}''')
+                if o: bad.append((lang,ad,o[:3]))
+                if AX:
+                    await g.evaluate("document.querySelectorAll('.veil,.sh,#toast div').forEach(e=>e.style.animation='none')"); await g.evaluate(open(AX).read()); r=await g.evaluate("axe.run(document,{runOnly:['wcag2a','wcag2aa','wcag21aa']}).then(r=>r.violations.map(v=>[v.id,v.nodes.length,v.nodes[0].html.slice(0,90),v.nodes[0].failureSummary.split('\\n')[1]]))")
+                    if r: ax.append((lang,ad,r))
+            await chk('karşılama'); await g.fill('#obn','Alejandra'); await g.fill('#obp','Maximiliano'); await g.fill('#obk','Deniz'); await tap(g,'[data-a=obkid]'); await tap(g,'button[type=submit]'); await paste(g,msg); T(f'{lang}: mesaj 1 plan 1 iş verir',await g.locator('.dr').count()==2,await g.locator('.dr').count()); await chk('yakalama'); await tap(g,'[data-a=addall]'); await chk('bugün')
+            await g.screenshot(path=f'/tmp/dil-{lang}.png')
+            for k in ['week','tasks','family']: await tap(g,f'nav [data-k={k}]'); await chk(k)
+            await tap(g,'nav [data-k=week]'); await tap(g,'[data-k=month]'); await chk('ay'); await tap(g,'[data-k=week][data-a=cal]'); await tap(g,'#view .row >> nth=0'); await chk('düzenleme'); await g.screenshot(path=f'/tmp/duz-{lang}.png')
+        T('Üç dilde, 320 px ekranda ve büyük yazıda taşma ya da küçük düğme yok',not bad,json.dumps(bad[:4],ensure_ascii=False)); 
+        if AX: T('Erişilebilirlik denetimi (WCAG 2.1 AA) temiz',not ax,json.dumps(ax[:5],ensure_ascii=False)[:1500])
+        T('Hiç yazılım hatası oluşmadı',not errs,errs[:3]); await b.close()
+    finally: web.kill(); srv.kill()
+    ok=sum(r[1] for r in R); print(f'\n{ok}/{len(R)} geçti'); sys.exit(ok!=len(R))
+asyncio.run(main())
