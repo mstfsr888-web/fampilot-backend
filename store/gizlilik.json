@@ -1,0 +1,90 @@
+{
+ "_": "Gizlilik sayfasının Premium ile değişecek bölümleri. h: başlık, s: sayfadaki ilk bölümlerin yerine geçer (Barındırma, Silmek ve Çocuklar bölümleri aynı kalır), q: Destek'e eklenecek soru. Premium yayınlanmadan önce sayfaya konmaz.",
+ "tr": {
+  "h": "Neyin nerede durduğunu açıkça yazdık",
+  "s": [
+   [
+    "Telefonda kalanlar",
+    "Eşinizle paylaşmayı ya da yapay zekâyı açmadıkça planlarınız yalnızca telefonunuzda durur. Bedava sürümde mesajlar, görüntüler ve PDF’ler telefonunuzun içinde okunur; bize ya da bir yapay zekâ hizmetine gönderilmez. Telefonunuzun yedeği açıksa kendi yedeğinize girebilir."
+   ],
+   [
+    "Eşinizle paylaşınca",
+    "Planlar, işler, alışveriş listesi, aile üyelerinin adları ve ayarladığınız notlar telefonunuzda şifrelenip sunucumuzdan geçer. Şifrenin anahtarı yalnızca bağlı telefonlardadır, bu yüzden eşitlenen kayıtları okuyamayız. Sunucuda ayrıca rastgele bir aile numarası, bağlı telefonların rastgele numaraları ve son bağlantı zamanları durur. E-posta, telefon numarası ve şifre istemeyiz."
+   ],
+   [
+    "Premium’da yapay zekâ",
+    "Premium’da yapay zekâ yalnızca siz uygulamada izin verince çalışır. O zaman okuttuğunuz mesaj ya da fotoğraf; yardımcıya sorduğunuzda yazdıklarınız, takviminiz, işleriniz, alışveriş listeniz ve ailedeki yetişkinlerin adları, sunucumuz üzerinden Anthropic şirketinin Claude hizmetine gider. Eşinizle paylaşıyorsanız, eşiniz yardımcıya sorduğunda ortak planlar da gider. Uygulamaya yazdığınız çocuk adları yazılarda gizlenir; takma adlar ve fotoğrafın içindekiler gizlenemez. Bu içeriği biz saklamayız. Anthropic onu model eğitmek için kullanmaz, güvenlik için sınırlı bir süre saklayabilir. Veriler ülkeniz dışında işlenebilir. İzni Aile bölümünden istediğiniz an geri alabilirsiniz."
+   ],
+   [
+    "Ödeme",
+    "Ödemeyi Apple alır, kart bilginizi görmeyiz. Sunucumuzda Apple’ın işlem numarası, aboneliğin türü, başlangıç ve bitiş tarihi, hangi aileye bağlı olduğu ve aylık istek sayısı durur. Bu kayıt, abonelik bittikten 13 ay sonra silinir."
+   ],
+   [
+    "Toplamadıklarımız",
+    "Reklam, izleme aracı ve kullanım istatistiği yok. Konumunuzu ve rehberinizi istemeyiz. Kimseye veri satmayız. Yukarıda yazan hizmetler dışında kimseyle paylaşmayız."
+   ]
+  ],
+  "q": [
+   "Aboneliğimi nasıl iptal ederim?",
+   "iPhone Ayarları › Apple hesabınız › Abonelikler bölümünden. Dönem bitene kadar Premium açık kalır. Uygulamayı ya da verilerinizi silmek aboneliği iptal etmez."
+  ]
+ },
+ "es": {
+  "h": "Te contamos claramente dónde está cada dato",
+  "s": [
+   [
+    "Lo que se queda en el móvil",
+    "Si no activas la opción de compartir ni la IA, los planes no salen de tu móvil. En la versión gratuita, los mensajes, las imágenes y los PDF se leen dentro de tu teléfono y no se envían ni a nosotros ni a ningún servicio de inteligencia artificial. Si tienes activada la copia de seguridad, pueden incluirse en ella."
+   ],
+   [
+    "Al compartir con tu pareja",
+    "Los planes, las tareas, la lista de la compra, los nombres de la familia y las notas se cifran en tu móvil y pasan por nuestro servidor. La clave solo está en los móviles conectados, así que no podemos leer los datos sincronizados. En el servidor también hay un número aleatorio de familia, números aleatorios de los móviles y la hora de la última conexión. No pedimos correo, teléfono ni contraseña."
+   ],
+   [
+    "La IA en Premium",
+    "En Premium, la IA solo funciona si la permites en la app. Entonces se envían a través de nuestro servidor a Claude, el servicio de la empresa Anthropic, el mensaje o la foto que le das a leer y, cuando preguntas al asistente, lo que escribes, tu calendario, tus tareas, la lista de la compra y los nombres de los adultos de la familia. Si compartes con tu pareja, los planes compartidos también se envían cuando tu pareja pregunta al asistente. Los nombres de los niños que has puesto en la app se ocultan en los textos; los apodos y lo que aparece en una foto no se pueden ocultar. Nosotros no guardamos este contenido. Anthropic no lo usa para entrenar modelos y puede conservarlo un tiempo limitado por seguridad. Los datos pueden tratarse fuera de tu país. Puedes retirar el permiso en Familia cuando quieras."
+   ],
+   [
+    "Pago",
+    "Cobra Apple y nosotros no vemos los datos de tu tarjeta. En nuestro servidor quedan el número de operación de Apple, el tipo de suscripción, las fechas de inicio y fin, la familia a la que pertenece y el número de consultas de cada mes. Este registro se borra 13 meses después de que termine la suscripción."
+   ],
+   [
+    "Lo que no recogemos",
+    "No hay anuncios, rastreadores ni estadísticas de uso. No pedimos tu ubicación ni tus contactos. No vendemos datos. Solo los compartimos con los servicios que se nombran en esta página."
+   ]
+  ],
+  "q": [
+   "¿Cómo cancelo la suscripción?",
+   "En Ajustes del iPhone › tu cuenta de Apple › Suscripciones. Premium sigue activo hasta que acabe el periodo. Borrar la app o tus datos no cancela la suscripción."
+  ]
+ },
+ "en": {
+  "h": "Where your data lives, in plain words",
+  "s": [
+   [
+    "What stays on your phone",
+    "Unless you turn on sharing or the AI, your plans stay on your phone. In the free version, messages, images and PDFs are read on your phone and are not sent to us or to any AI service. If phone backups are on, they may be included in your own backup."
+   ],
+   [
+    "When you share with your partner",
+    "Plans, to-dos, the shopping list, family members’ names and notes are encrypted on your phone and pass through our server. Only the connected phones hold the key, so we can’t read the synced records. The server also holds a random family number, random numbers for the connected phones, and when they last connected. We don’t ask for an email, phone number or password."
+   ],
+   [
+    "AI in Premium",
+    "In Premium, the AI only works once you allow it in the app. The message or photo you have it read, and, when you ask the assistant, what you write, your calendar, to-dos, shopping list and the names of the adults in the family, are then sent through our server to Claude, a service run by Anthropic. If you share with your partner, shared plans are also sent when your partner asks the assistant. The children’s names you entered in the app are hidden in text; nicknames and what’s inside a photo can’t be hidden. We don’t store this content. Anthropic doesn’t use it to train models and may keep it for a limited time for safety. Data may be processed outside your country. You can withdraw your permission in Family at any time."
+   ],
+   [
+    "Payment",
+    "Apple takes the payment and we never see your card details. Our server holds Apple’s transaction number, the type of subscription, its start and end dates, the family it belongs to, and the number of requests each month. This record is deleted 13 months after the subscription ends."
+   ],
+   [
+    "What we don’t collect",
+    "There are no ads, trackers or usage statistics. We don’t ask for your location or contacts. We don’t sell data. We share it only with the services named on this page."
+   ]
+  ],
+  "q": [
+   "How do I cancel my subscription?",
+   "In iPhone Settings › your Apple account › Subscriptions. Premium stays on until the period ends. Deleting the app or your data doesn’t cancel the subscription."
+  ]
+ }
+}

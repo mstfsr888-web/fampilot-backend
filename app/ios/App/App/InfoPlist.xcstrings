@@ -7,19 +7,19 @@
     "tr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Okul duyurusunun fotoğrafını çekip plana çevirmek için. Fotoğraf telefonunda kalır."
+      "value": "Okul duyurusunun fotoğrafını çekip plana çevirmek için."
      }
     },
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Para fotografiar una circular del cole y convertirla en planes. La foto se queda en tu móvil."
+      "value": "Para fotografiar una circular del cole y convertirla en planes."
      }
     },
     "en": {
      "stringUnit": {
       "state": "translated",
-      "value": "Take a photo of a school notice to turn it into plans. The photo stays on your phone."
+      "value": "Take a photo of a school notice to turn it into plans."
      }
     }
    }
