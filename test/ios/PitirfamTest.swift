@@ -33,6 +33,16 @@ final class PitirfamTest: XCTestCase {
         e.tap(); XCTAssertTrue(el("Dis hekimi").waitForExistence(timeout: 10), "klavye açıkken eklendi"); sleep(1); shot("9-klavye-sonrasi")
     }
 
+    // Alt çubuktaki mikrofon: eklenti yanıt veriyor, ya Apple onayı ya telefonun izin sorusu ya da dinleme ekranı geliyor
+    func testC_Mikrofon() throws {
+        app.launch(); XCTAssertTrue(btn("Yaz, yapıştır").waitForExistence(timeout: 60), "ana ekran"); let m = btn("Konuşarak yaz")
+        guard m.waitForExistence(timeout: 10) else { shot("10-mikrofon-yok"); throw XCTSkip("Bu simülatörde ses tanıma yok") }
+        m.tap(); sleep(2); shot("10-mikrofon"); if btn("Kabul et").exists { btn("Kabul et").tap() }
+        let a = XCUIApplication(bundleIdentifier: "com.apple.springboard").alerts; for i in 0..<2 where a.firstMatch.waitForExistence(timeout: 8) { shot("11-izin-\(i)"); a.buttons.element(boundBy: 1).tap(); sleep(1) }   // Konuşma Tanıma, sonra Mikrofon
+        sleep(2); shot("12-dinleme"); XCTAssertEqual(app.state, .runningForeground, "uygulama çökmedi"); XCTAssertTrue(app.webViews.textViews.firstMatch.exists, "yakalama ekranı açık")
+        XCTAssertFalse(el("Mikrofon izni kapalı").exists, "izin verildi"); if btn("Bitir").exists { btn("Bitir").tap(); sleep(3); shot("13-bitti") }
+    }
+
     // WhatsApp'tan “Paylaş › Pitirfam” ile gelen ekran görüntüsü
     func testB_GorselPaylas() {
         app.launchEnvironment["PF_GORSEL"] = "/tmp/pf-mesaj.png"; app.launch(); sleep(2)

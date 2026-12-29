@@ -19,6 +19,7 @@
 		9575E849302683D7004C1ED7 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9575E848302683D5004C1ED7 /* SceneDelegate.swift */; };
 		B1A0C0DE0000000000000002 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = B1A0C0DE0000000000000001 /* PrivacyInfo.xcprivacy */; };
 		B1A0C0DE0000000000000101 /* Okuma.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1A0C0DE0000000000000100 /* Okuma.swift */; };
+		B1A0C0DE0000000000000131 /* Ses.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1A0C0DE0000000000000130 /* Ses.swift */; };
 		B1A0C0DE0000000000000111 /* Okuyucu.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1A0C0DE0000000000000110 /* Okuyucu.swift */; };
 		B1A0C0DE0000000000000121 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = B1A0C0DE0000000000000120 /* InfoPlist.xcstrings */; };
 /* End PBXBuildFile section */
@@ -37,6 +38,7 @@
 		9575E848302683D5004C1ED7 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
 		B1A0C0DE0000000000000001 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		B1A0C0DE0000000000000100 /* Okuma.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Okuma.swift; sourceTree = "<group>"; };
+		B1A0C0DE0000000000000130 /* Ses.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Ses.swift; sourceTree = "<group>"; };
 		B1A0C0DE0000000000000110 /* Okuyucu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Okuyucu.swift; sourceTree = "<group>"; };
 		B1A0C0DE0000000000000120 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -77,6 +79,7 @@
 				B1A0C0DE0000000000000120 /* InfoPlist.xcstrings */,
 				B1A0C0DE0000000000000110 /* Okuyucu.swift */,
 				B1A0C0DE0000000000000100 /* Okuma.swift */,
+				B1A0C0DE0000000000000130 /* Ses.swift */,
 				50379B222058CBB4000EE86E /* capacitor.config.json */,
 				504EC3071FED79650016851F /* AppDelegate.swift */,
 				9575E848302683D5004C1ED7 /* SceneDelegate.swift */,
@@ -177,6 +180,7 @@
 				9575E845302683A8004C1ED7 /* App.swift in Sources */,
 				B1A0C0DE0000000000000111 /* Okuyucu.swift in Sources */,
 				B1A0C0DE0000000000000101 /* Okuma.swift in Sources */,
+				B1A0C0DE0000000000000131 /* Ses.swift in Sources */,
 				504EC3081FED79650016851F /* AppDelegate.swift in Sources */,
 				9575E847302683C1004C1ED7 /* CapacitorView.swift in Sources */,
 				9575E849302683D7004C1ED7 /* SceneDelegate.swift in Sources */,

@@ -1,9 +1,9 @@
 import SwiftUI
 import Capacitor
 
-// Uygulamaya özgü yazı okuma eklentisini köprüye tanıtır.
+// Uygulamaya özgü yazı okuma ve konuşma eklentilerini köprüye tanıtır.
 final class AnaEkran: CAPBridgeViewController {
-    override func capacitorDidLoad() { bridge?.registerPluginInstance(Okuyucu()) }
+    override func capacitorDidLoad() { bridge?.registerPluginInstance(Okuyucu()); bridge?.registerPluginInstance(Ses()) }
 }
 
 public struct CapacitorView: UIViewControllerRepresentable {

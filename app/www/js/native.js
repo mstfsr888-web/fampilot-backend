@@ -1,7 +1,7 @@
 // Telefon köprüsü. Tarayıcıda açılınca web karşılıklarıyla çalışır.
 const C = globalThis.window?.Capacitor; export const isNative = !!C?.isNativePlatform?.();
 const plug = n => isNative ? C.registerPlugin(n) : null;
-const Prefs = plug('Preferences'), Share = plug('Share'), Hap = plug('Haptics'); const Bars = plug('SystemBars'); export const App = plug('App'), Notif = plug('LocalNotifications'), Okuyucu = plug('Okuyucu'), Store = globalThis.PF_STORE || plug('NativePurchases');
+const Prefs = plug('Preferences'), Share = plug('Share'), Hap = plug('Haptics'); const Bars = plug('SystemBars'); export const App = plug('App'), Notif = plug('LocalNotifications'), Okuyucu = plug('Okuyucu'), Store = globalThis.PF_STORE || plug('NativePurchases'), Ses = globalThis.PF_SES || plug('Ses');
 export const kv = {
   async get(k) { try { if (Prefs) return (await Prefs.get({ key: k })).value ?? null; } catch { /* düş */ } try { return localStorage.getItem(k); } catch { return mem[k] ?? null; } },
   async set(k, v) { try { if (Prefs) return await Prefs.set({ key: k, value: v }); } catch { /* düş */ } try { localStorage.setItem(k, v); } catch { mem[k] = v; } },
