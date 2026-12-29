@@ -9,11 +9,11 @@
    ],
    [
     "Eşinizle paylaşınca",
-    "Planlar, işler, alışveriş listesi, aile üyelerinin adları ve ayarladığınız notlar telefonunuzda şifrelenip sunucumuzdan geçer. Şifrenin anahtarı yalnızca bağlı telefonlardadır, bu yüzden eşitlenen kayıtları okuyamayız. Sunucuda ayrıca rastgele bir aile numarası, bağlı telefonların rastgele numaraları ve son bağlantı zamanları durur. E-posta, telefon numarası ve şifre istemeyiz."
+    "Planlar, işler, alışveriş ve yemek listesi, aile üyelerinin adları ve ayarladığınız notlar telefonunuzda şifrelenip sunucumuzdan geçer. Şifrenin anahtarı yalnızca bağlı telefonlardadır, bu yüzden eşitlenen kayıtları okuyamayız. Sunucuda ayrıca rastgele bir aile numarası, bağlı telefonların rastgele numaraları ve son bağlantı zamanları durur. E-posta, telefon numarası ve şifre istemeyiz."
    ],
    [
     "Premium’da yapay zekâ",
-    "Premium’da yapay zekâ yalnızca siz uygulamada izin verince çalışır. O zaman okuttuğunuz mesaj ya da fotoğraf; yardımcıya sorduğunuzda yazdıklarınız, takviminiz, işleriniz, alışveriş listeniz ve ailedeki yetişkinlerin adları, sunucumuz üzerinden Anthropic şirketinin Claude hizmetine gider. Eşinizle paylaşıyorsanız, eşiniz yardımcıya sorduğunda ortak planlar da gider. Uygulamaya yazdığınız çocuk adları yazılarda gizlenir; takma adlar ve fotoğrafın içindekiler gizlenemez. Bu içeriği biz saklamayız. Anthropic onu model eğitmek için kullanmaz, güvenlik için sınırlı bir süre saklayabilir. Veriler ülkeniz dışında işlenebilir. İzni Aile bölümünden istediğiniz an geri alabilirsiniz."
+    "Premium’da yapay zekâ yalnızca siz uygulamada izin verince çalışır. O zaman okuttuğunuz mesaj ya da fotoğraf; yardımcıya sorduğunuzda yazdıklarınız, takviminiz, işleriniz, alışveriş ve yemek listeniz ve ailedeki yetişkinlerin adları, sunucumuz üzerinden Anthropic şirketinin Claude hizmetine gider. Eşinizle paylaşıyorsanız, eşiniz yardımcıya sorduğunda ortak planlar da gider. Uygulamaya yazdığınız çocuk adları yazılarda gizlenir; takma adlar ve fotoğrafın içindekiler gizlenemez. Bu içeriği biz saklamayız. Anthropic onu model eğitmek için kullanmaz, güvenlik için sınırlı bir süre saklayabilir. Veriler ülkeniz dışında işlenebilir. İzni Aile bölümünden istediğiniz an geri alabilirsiniz."
    ],
    [
     "Ödeme",
@@ -38,11 +38,11 @@
    ],
    [
     "Al compartir con tu pareja",
-    "Los planes, las tareas, la lista de la compra, los nombres de la familia y las notas se cifran en tu móvil y pasan por nuestro servidor. La clave solo está en los móviles conectados, así que no podemos leer los datos sincronizados. En el servidor también hay un número aleatorio de familia, números aleatorios de los móviles y la hora de la última conexión. No pedimos correo, teléfono ni contraseña."
+    "Los planes, las tareas, la lista de la compra, el menú, los nombres de la familia y las notas se cifran en tu móvil y pasan por nuestro servidor. La clave solo está en los móviles conectados, así que no podemos leer los datos sincronizados. En el servidor también hay un número aleatorio de familia, números aleatorios de los móviles y la hora de la última conexión. No pedimos correo, teléfono ni contraseña."
    ],
    [
     "La IA en Premium",
-    "En Premium, la IA solo funciona si la permites en la app. Entonces se envían a través de nuestro servidor a Claude, el servicio de la empresa Anthropic, el mensaje o la foto que le das a leer y, cuando preguntas al asistente, lo que escribes, tu calendario, tus tareas, la lista de la compra y los nombres de los adultos de la familia. Si compartes con tu pareja, los planes compartidos también se envían cuando tu pareja pregunta al asistente. Los nombres de los niños que has puesto en la app se ocultan en los textos; los apodos y lo que aparece en una foto no se pueden ocultar. Nosotros no guardamos este contenido. Anthropic no lo usa para entrenar modelos y puede conservarlo un tiempo limitado por seguridad. Los datos pueden tratarse fuera de tu país. Puedes retirar el permiso en Familia cuando quieras."
+    "En Premium, la IA solo funciona si la permites en la app. Entonces se envían a través de nuestro servidor a Claude, el servicio de la empresa Anthropic, el mensaje o la foto que le das a leer y, cuando preguntas al asistente, lo que escribes, tu calendario, tus tareas, la lista de la compra, el menú y los nombres de los adultos de la familia. Si compartes con tu pareja, los planes compartidos también se envían cuando tu pareja pregunta al asistente. Los nombres de los niños que has puesto en la app se ocultan en los textos; los apodos y lo que aparece en una foto no se pueden ocultar. Nosotros no guardamos este contenido. Anthropic no lo usa para entrenar modelos y puede conservarlo un tiempo limitado por seguridad. Los datos pueden tratarse fuera de tu país. Puedes retirar el permiso en Familia cuando quieras."
    ],
    [
     "Pago",
@@ -67,11 +67,11 @@
    ],
    [
     "When you share with your partner",
-    "Plans, to-dos, the shopping list, family members’ names and notes are encrypted on your phone and pass through our server. Only the connected phones hold the key, so we can’t read the synced records. The server also holds a random family number, random numbers for the connected phones, and when they last connected. We don’t ask for an email, phone number or password."
+    "Plans, to-dos, the shopping and meal lists, family members’ names and notes are encrypted on your phone and pass through our server. Only the connected phones hold the key, so we can’t read the synced records. The server also holds a random family number, random numbers for the connected phones, and when they last connected. We don’t ask for an email, phone number or password."
    ],
    [
     "AI in Premium",
-    "In Premium, the AI only works once you allow it in the app. The message or photo you have it read, and, when you ask the assistant, what you write, your calendar, to-dos, shopping list and the names of the adults in the family, are then sent through our server to Claude, a service run by Anthropic. If you share with your partner, shared plans are also sent when your partner asks the assistant. The children’s names you entered in the app are hidden in text; nicknames and what’s inside a photo can’t be hidden. We don’t store this content. Anthropic doesn’t use it to train models and may keep it for a limited time for safety. Data may be processed outside your country. You can withdraw your permission in Family at any time."
+    "In Premium, the AI only works once you allow it in the app. The message or photo you have it read, and, when you ask the assistant, what you write, your calendar, to-dos, shopping and meal lists and the names of the adults in the family, are then sent through our server to Claude, a service run by Anthropic. If you share with your partner, shared plans are also sent when your partner asks the assistant. The children’s names you entered in the app are hidden in text; nicknames and what’s inside a photo can’t be hidden. We don’t store this content. Anthropic doesn’t use it to train models and may keep it for a limited time for safety. Data may be processed outside your country. You can withdraw your permission in Family at any time."
    ],
    [
     "Payment",

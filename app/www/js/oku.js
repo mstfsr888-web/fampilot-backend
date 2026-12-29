@@ -1,6 +1,6 @@
 // Mesaj okuma motoru: karışık bir mesajı etkinlik, iş ve alışveriş kalemine ayırır.
 // Tamamı telefonda çalışır; hiçbir metin dışarı gönderilmez. Türkçe, İspanyolca, İngilizce.
-import { ymd, toDate, addDays, dow, weekStart, addMonths, daysInMonth } from './tarih.js';
+import { ymd, toDate, addDays, dow, weekStart, addMonths, daysInMonth } from './tarih.js'; import { dilek, menuOku, listeden, icin, urunMu } from './yemek.js'; // karşılıklı kullanım: yemek.js bunları yalnızca çağrılınca kullanır
 
 // Harfleri sadeleştirir ama uzunluğu değiştirmez; böylece bulunan yer özgün metinde de aynı yerdir.
 const MAP = { 'İ': 'i', 'I': 'i', 'ı': 'i', 'ş': 's', 'Ş': 's', 'ğ': 'g', 'Ğ': 'g', 'ü': 'u', 'Ü': 'u', 'ö': 'o', 'Ö': 'o', 'ç': 'c', 'Ç': 'c', 'â': 'a', 'î': 'i', 'û': 'u', 'á': 'a', 'é': 'e', 'í': 'i', 'ó': 'o', 'ú': 'u', 'ñ': 'n', 'Á': 'a', 'É': 'e', 'Í': 'i', 'Ó': 'o', 'Ú': 'u', 'Ñ': 'n', '’': "'", '‘': "'", '`': "'", '´': "'", '“': '"', '”': '"', '–': '-', '—': '-', '\u00a0': ' ' };
@@ -9,8 +9,8 @@ export const fold = s => { let o = ''; for (const c of s) { const m = MAP[c]; if
 const MON = [['ocak', 'ocag', 'enero', 'ene', 'january', 'jan'], ['subat', 'sub', 'febrero', 'feb', 'february'], ['mart', 'marzo', 'march', 'mar'], ['nisan', 'nis', 'abril', 'abr', 'april', 'apr'], ['mayis', 'mayo', 'may'], ['haziran', 'haz', 'junio', 'june', 'jun'], ['temmuz', 'tem', 'julio', 'july', 'jul'], ['agustos', 'agu', 'agosto', 'august', 'aug', 'ago'], ['eylul', 'eyl', 'septiembre', 'setiembre', 'september', 'sept', 'sep'], ['ekim', 'eki', 'octubre', 'october', 'oct'], ['kasim', 'kas', 'noviembre', 'november', 'nov'], ['aralik', 'aralig', 'ara', 'diciembre', 'dic', 'december', 'dec']];
 const DOW = [['pazar', 'domingo', 'dom', 'sunday', 'sun'], ['pazartesi', 'pzt', 'lunes', 'lun', 'monday', 'mon'], ['sali', 'sal', 'martes', 'tuesday', 'tues', 'tue'], ['carsamba', 'cars', 'car', 'miercoles', 'mie', 'wednesday', 'wed'], ['persembe', 'pers', 'per', 'jueves', 'jue', 'thursday', 'thurs', 'thu'], ['cuma', 'viernes', 'vie', 'friday', 'fri'], ['cumartesi', 'cmt', 'sabado', 'sab', 'saturday', 'sat']];
 const alt = t => t.flat().sort((a, b) => b.length - a.length).join('|');
-const MRE = alt(MON), DRE = alt(DOW), LONGD = alt(DOW.map(x => x.filter(w => w.length > 3)));
-const monOf = w => MON.findIndex(x => x.includes(w)), dowOf = w => DOW.findIndex(x => x.includes(w));
+export const MRE = alt(MON), DRE = alt(DOW), LONGD = alt(DOW.map(x => x.filter(w => w.length > 3)));
+const monOf = w => MON.findIndex(x => x.includes(w)); export const dowOf = w => DOW.findIndex(x => x.includes(w));
 // Türkçe ek: 'da, 'ye, 'ında, günü … (kesme işaretli ya da sık ekler)
 const SUF = "(?:'[a-z]{1,7}|(?:leri|lari|nda|nde|ya|ye|a|e|da|de|ta|te|in|i|yi|dan|den|tan|ten|ki)(?![a-z]))?";
 // Ay adına bitişik yazılan ek: “2 şubatta”, “9 ocağa”, “15 ocaktan”
@@ -59,7 +59,7 @@ const MOVED = /ertelen|aplaz|postpon|moved to|\balindi\b|se cambia|\bpasa al\b|c
 const ACTIV = /extraescolar|comedor|\bclub\b|\bkurs(?:u|lar|lari)?\b|\betut|\bservis|\bders(?:i|ler|leri)?\b|practice|\blessons?\b|\bclass(?:es)?\b|\bclases?\b/;
 const none = (q, con) => { if (con?.id === 'holiday') return false; const m = /(\S+(?: +(?!sorun|problem|gerek|acele|haber|bilgi|vakit|zaman|degis)\S+)?) +yok(?:tur|mus)?(?![a-z])/.exec(q) || /\bno (?:hay|habra|tenemos|tiene|tienen) (?!problema|prisa|duda)([^,.;:]+)/.exec(q) || /(?:^|[,:;] ?|\b(?:there(?:'s| is| are| will be)|we have|is|has) )no (?!need|problem|longer|later|more|one|idea|worries|rush|doubt)([^,.;:]+)/.exec(q.trim()); return !!m && (!!con?.re.test(m[1]) || ACTIV.test(m[1])); };
 // Olmuş bitmiş şeyler plan değildir: “geçen cumaki gezinin fotoğrafları”, “la función fue preciosa”, “formu imzaladım”
-const DONE = /\b(?:[a-z]{3,}(?:ydi|ydu|yordu|mistik|mistim)|(?!yardim|kendim)[a-z]{2,}[aeiulnr]d[iu][mk]|(?:gitti|yapti|etti|cikti|unuttu|konustu|bulustu|calisti)[mk]|guzeldi|harikaydi|muhtesemdi|vardi|yoktu|(?:gecti|gitti|geldi|bitti|yapildi|eglendi|sevdi|kutladi|katildi|yukledi|paylasti)(?:ler|lar|niz)?)\b|\b(?:was|were|went|had|enjoyed|loved|won|scored|has been|have been)\b|\b(?:fue|fueron|estuvo|estuvieron|estuvimos|hubo|tuvo|tuvimos|fuimos|hicimos|pasamos|pasaron|vinieron|disfrutaron|disfrutamos|nos encanto|les encanto|nos gusto|les gusto|ha sido|han sido|ha estado)\b/;
+const DONE = /\b(?:[a-z]{3,}(?:ydi|ydu|yordu|mistik|mistim)|(?!yardim|kendim)[a-z]{2,}[aeiulnr]d[iu][mk]|(?:gitti|yapti|etti|cikti|unuttu|konustu|bulustu|calisti|aldi)[mk]|guzeldi|harikaydi|muhtesemdi|vardi|yoktu|(?:gecti|gitti|geldi|bitti|yapildi|eglendi|sevdi|kutladi|katildi|yukledi|paylasti)(?:ler|lar|niz)?)\b|\b(?:was|were|went|had|enjoyed|loved|won|scored|has been|have been)\b|\b(?:fue|fueron|estuvo|estuvieron|estuvimos|hubo|tuvo|tuvimos|fuimos|hicimos|pasamos|pasaron|vinieron|disfrutaron|disfrutamos|nos encanto|les encanto|nos gusto|les gusto|ha sido|han sido|ha estado)\b/;
 const PRAISE = /guzeldi|harikaydi|muhtesemdi|cok eglen|\b(?:lovely|great|amazing|brilliant|fantastic|wonderful|fab|fabulous|awesome|fun|a success)\b|precios[oa]s?\b|genial(?:es)?\b|estupend|maravill|bonit[oa]|increible|divertid|un exito/;
 function over(f, rest, hits, now, con, act) {
   const dates = hits.filter(h => h.date), times = hits.some(h => h.time), v = DONE.exec(rest); if (CANCEL.test(rest) || MOVED.test(rest)) return false;
@@ -74,7 +74,7 @@ const LEAD = new RegExp(`(?:(?<![a-z])(?:${LEADW}|hasta(?: el)?)[:\\s]+)+$`), LE
 const DATEW = new RegExp(`\\d|(?<![a-z])(?:${DRE})(?![a-z])|yarin|bugun|manana|hafta|week|semana`); // kırpılınca geriye gerçekten bir tarih kalmalı
 const DAYMON = new RegExp(`^\\s*\\d{1,2}(?:[./-]\\d|(?:st|nd|rd|th)?\\.? (?:of |de )?(?:${MRE}))`); // “her perşembe 14 Ocak’tan …”: gün adı tekrara ait, sayı ayrı tarihtir
 const PASTD = new RegExp(`\\b(?:(?:gecen|gectigimiz) (?:(?:${DRE})(?: gunku| gunu| aksami?)?|hafta(?: ?sonu)?|ay|yil|sene|gun|aksam|gece|sefer)(?:ki|nki|ler(?:de)?|nda(?:ki)?)?|dun(?:ku)?(?: (?:aksam|gece|sabah)(?:ki)?)?|evvelsi gun|last (?:night|week(?:end)?|month|year|term|(?:${DRE})(?!(?: of| in)\\b))(?:'s)?|yesterday(?:'s)?|ayer|anoche|anteayer|(?:el |la )?(?:${DRE}|semana|mes|curso|fin de semana|finde) pasad[oa]|(?:el |la )?pasad[oa] (?:${DRE}|semana|mes|fin de semana))(?![a-z])`, 'g');
-function scan(f, now, lang, mdy) {
+export function scan(f, now, lang, mdy) {
   const T0 = now.slice(0, 10), Y = +T0.slice(0, 4), hits = [], used = [];
   const free = (i, j) => !used.some(([a, b]) => i < b && j > a);
   const add = (i, j, o) => { if (!free(i, j)) { const u = used.filter(([a, b]) => i < b && j > a).sort((x, y) => x[0] - y[0])[0]; if (o.date && u && u[0] > i + 1 && free(i, u[0]) && DATEW.test(f.slice(i, u[0]))) j = u[0]; else if (o.date && u && u[0] <= i && u[1] < j && free(u[1], j) && DAYMON.test(f.slice(u[1], j))) i = u[1]; else return false; } used.push([i, j]); hits.push({ i, j, ...o }); return true; };
@@ -269,13 +269,18 @@ export function read(raw, ctx) {
   // WhatsApp dışa aktarma başlıkları ve e-posta üst bilgileri
   text = text.replace(/^\[?\d{1,2}[./]\d{1,2}[./]\d{2,4},? \d{1,2}[:.]\d{2}(?:[:.]\d{2})?(?: ?[ap]\.?m\.?)?\]?(?: -)? [^:\n]{1,40}: /gim, '')
     .replace(/^(?:from|to|cc|date|sent|de|para|fecha|enviado|kimden|kime|tarih|gonderen|gönderen|gönderme tarihi)\s*: .*[@\d].*$/gim, '').replace(/^(?:subject|asunto|konu)\s*: ?(?:(?:re|fwd?|ynt|rv|ilt)\s*: ?)*/gim, '').replace(/https?:\/\/\S+/g, ' ');
-  const segs = segments(text).flatMap(x => clauses(x, now, lang, mdy)), items = [];
+  const dus = listeden(text, ctx); if (dus) return dus; // “sütü aldım”, “listeden sütü çıkar”
+  const menu = menuOku(text, ctx); if (menu) return [...menu.liste, ...(/\S/.test(menu.kalan) ? read(menu.kalan, ctx).filter(x => x.date) : [])].slice(0, 20);
+  const ye = t => { if (t.length > 160) return null; const f = fold(t); return dilek(t, f, scan(f, now, lang, mdy), ctx); };
+  // “Akşama pilav yapalım, pirinç al”: yemekten sonrası ayrı cümle
+  const ayir = x => { if (x.t.length < 240 && !ye(x.t)) for (const m of x.t.matchAll(/,\s+/g)) if (ye(x.t.slice(0, m.index))) return [{ ...x, t: x.t.slice(0, m.index) }, { ...x, s: x.s + m.index + m[0].length, t: x.t.slice(m.index + m[0].length) }]; return [x]; };
+  const segs = segments(text).flatMap(ayir).flatMap(x => ye(x.t) ? [x] : clauses(x, now, lang, mdy)), items = [];
   const C = children.map(c => ({ id: c.id, name: c.name, re: nameRe(c.name) })), L = { lang, kids: C }, P = members.map(c => ({ id: c.id, re: nameRe(c.name) }));
   let head = null, last = null, lastLine = -1, gone = null;
   for (const sg of segs) {
     const f = fold(sg.t), hits = scan(f, now, lang, mdy);
     const dates = hits.filter(h => h.date), times = hits.filter(h => h.time), rec = hits.find(h => h.recur), part = hits.find(h => h.part)?.part;
-    const cut = hits.map(h => [h.i, h.j]), T0 = now.slice(0, 10);
+    const cut = hits.map(h => [h.i, h.j]), T0 = now.slice(0, 10), yemek = dilek(sg.t, f, hits, ctx); if (yemek) { items.push(yemek); last = null; continue; }
     const kids = C.filter(c => c.re.test(f)), own = P.find(p => p.re.test(f)) || (/(?<![a-z])(?:ben (?:al|got|bir|ara|gid|yap|hal|ilg)|i'll|i will|i can|yo (?:lo|la|me|voy|recojo|llevo)|bende\b)/.test(f) ? { id: me } : null);
     const rest = f.split('').map((c, k) => cut.some(([i, j]) => k >= i && k < j) ? ' ' : c).join('');
     const con = CONCEPTS.find(c => c.re.test(rest)) || null, act = ACT.test(con ? rest.replace(/\byapilacak\b/g, '') : rest); // “aşı yapılacak” bize düşen bir iş değil
@@ -289,7 +294,7 @@ export function read(raw, ctx) {
     const words = rest.replace(/[^\p{L}\d]+/gu, ' ').trim();
 
     // Alışveriş: “süt, ekmek ve yumurta al”, “add milk to the list”, “compra leche y pan”
-    if (!hits.some(h => h.date && h.date !== now.slice(0, 10)) && !con && !times.length) { const it = shopping(sg.t, f); if (it) { for (const t of it) items.push({ kind: 'item', title: t, sure: .9, src: sg.t.trim() }); last = null; continue; } }
+    if (!hits.some(h => h.date && h.date !== now.slice(0, 10)) && !con && !times.length) { const it = shopping(sg.t, f, ctx); if (it) { for (const t of it) items.push({ kind: 'item', title: t, sure: .9, src: sg.t.trim() }); last = null; continue; } }
     // Yalnızca tarih olan satır, altındaki satırların başlığıdır
     if (dates.length && !con && words.replace(/\b(?:gunu|tarihinde|tarihli|haftasi|program|programi|plan|horario|schedule|week of|semana del)\b/g, '').trim().length < 3) { if (last && lastLine === sg.line && !last.date) { stamp(last, dates[0], times[0], part, rec); last = null; continue; } head = { d: dates[0], t: times[0], part }; last = null; continue; }
     if (!words || (/^(?:(?:cok |many |much |muchas |mil )?(?:tesekkur|thanks|gracias)|saygilar|sevgiler|thank you|un saludo|saludos|regards|best|kind regards|kolay gelsin|iyi (?:gunler|aksamlar|tatiller|haftalar))/.test(words))) continue;
@@ -336,7 +341,7 @@ export function read(raw, ctx) {
     }
   }
   for (const i of items) if (i.kind === 'event' && i.src && i.src.length > i.title.length + 22) i.note = i.src + (i.note ? ' ' + i.note : ''); // özgün cümle notta dursun
-  return items.filter(i => i.kind && i.title).slice(0, 20);
+  return items.filter(i => i.kind && i.title).slice(0, items.some(i => i.kind === 'item') ? 60 : 20);
 }
 const join = (a, b) => (a ? a + ' ' : '') + b.trim();
 function stamp(it, d, t, part, rec, now) {
@@ -348,11 +353,12 @@ function stamp(it, d, t, part, rec, now) {
   else if (p && !it.endDate) { it.time = PH[p]; it.allDay = false; it.guess = true; }
   if (r) { it.recur = { ...r }; if (r.f === 'w' && !r.d) it.recur.d = [dow(date)]; }
 }
-function shopping(o, f) {
+function shopping(o, f, ctx) {
+  const ic = icin(o, f, ctx); if (ic?.length) return ic.map(x => x[0].toUpperCase() + x.slice(1));
   let m = /^\s*(?:(?:alisveris )?listesine |(?:alisveris )?listeye )(.+?)(?: ekle(?:r misin)?)?[.!]*\s*$/.exec(f) || /^\s*(.+?) (?:alisveris )?listes?ine ekle[.!]*\s*$/.exec(f) || /^\s*(?:add|put) (.+?) (?:to|on) (?:the |my |our )?(?:shopping |grocery )?list[.!]*\s*$/.exec(f) || /^\s*(?:anade|anadir|pon|apunta) (.+?) (?:a|en) la lista(?: de la compra)?[.!]*\s*$/.exec(f)
-    || /^\s*(?:marketten |eve )(.+?) al(?:ir misin|sana|alim|inacak)?[.!?]*\s*$/.exec(f) || /^\s*(?:buy|get|(?:we )?need(?: more| some)?(?= [^,]+(?:,| and ))|we need|we're out of|we are out of|out of|we've run out of|run out of|necesitamos|compra(?:r)?|hay que comprar) (.+?)[.!]*\s*$/.exec(f) || /^\s*((?:[^,.]{2,24},\s*)+[^,.]{2,30}?(?: (?:ve|and|y) [^,.]{2,24})?) (?:al(?:ir misin|sana|alim|inacak)?|lazim|bitti|bitmis)[.!?]*\s*$/.exec(f) || /^\s*((?:\S+ ){0,2}\S+) (?:lazim|bitti|bitmis)[.!]*\s*$/.exec(f) || /^\s*(sut|ekmek|yumurta|su|peynir|meyve|sebze|deterjan|bez|mama)(?:( ve \S+)*) al(?:ir misin|sana|alim)?[.!?]*\s*$/.exec(f) || /^\s*(?:falta|faltan) (.+?)[.!]*\s*$/.exec(f);
-  if (!m) return null; const body = m[1] + (m[2] && /^ ve/.test(m[2]) ? m[2] : ''); const i = f.indexOf(body); if (i < 0 || body.length > 160) return null;
+    || /^\s*(?:marketten |eve )(.+?) al(?:ir misin|sana|alim|inacak)?[.!?]*\s*$/.exec(f) || /^\s*(?:buy|get|(?:we )?need(?: more| some)?(?= [^,]+(?:,| and ))|we need|we're out of|we are out of|out of|we've run out of|run out of|necesitamos|compra(?:r)?|hay que comprar) (.+?)[.!]*\s*$/.exec(f) || /^\s*((?:[^,.\s][^,.]{1,23},\s*)+[^,.]{2,30}?(?: (?:ve|and|y) [^,.]{2,24})?) (?:al(?:ir misin|sana|alim|inacak)?|lazim|bitti|bitmis)[.!?]*\s*$/.exec(f) || /^\s*((?:\S+ ){0,2}\S+) (?:lazim|bitti|bitmis)[.!]*\s*$/.exec(f) || /^\s*(sut|ekmek|yumurta|su|peynir|meyve|sebze|deterjan|bez|mama)(?:( ve \S+)*) al(?:ir misin|sana|alim)?[.!?]*\s*$/.exec(f) || /^\s*(?:falta|faltan) (.+?)[.!]*\s*$/.exec(f) || (x => x && x[1].split(/\s+ve\s+/).every(urunMu) ? x : null)(/^\s*(.+?) al(?:ir misin|sana|alim|inacak)?[.!?]*\s*$/.exec(f));
+  if (!m) return null; const body = m[1] + (m[2] && /^ ve/.test(m[2]) ? m[2] : ''); const i = f.indexOf(body); if (i < 0 || body.length > (body.includes(',') ? 900 : 160)) return null;
   if (/\b(?:hediye|gift|present|regalo|kostum|costume|bilet|ticket|entradas)\b/.test(body)) return null;
   const s = o.slice(i, i + body.length);
-  return s.split(/\s*,\s*|\s+(?:ve|and|y|&|ile)\s+/i).map(x => x.trim().replace(/^(?:some|a|an|the|biraz|unos|unas|un|una|el|la|los|las)\s+/i, '')).filter(x => x.length > 1).map(x => x[0].toUpperCase() + x.slice(1)).slice(0, 15);
+  return s.split(/\s*,\s*|\s+(?:ve|and|y|&|ile)\s+/i).map(x => x.trim().replace(/^(?:some|a|an|the|biraz|unos|unas|un|una|el|la|los|las)\s+/i, '')).filter(x => x.length > 1).map(x => x[0].toUpperCase() + x.slice(1)).slice(0, 50);
 }

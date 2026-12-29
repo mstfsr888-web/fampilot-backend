@@ -1,6 +1,6 @@
 // Premium yapay zekâ: mesaj ve fotoğraf okuma, sohbet. İstek yalnızca izin verilince ve kullanıcı isteyince gider.
 // Çocuk adları telefondan çıkmadan “Çocuk1” gibi takma adla değişir, cevap gelince geri konur.
-import { call } from './esitle.js'; import { fold, CONCEPTS } from './oku.js'; import { today, nowStr, ymd, hm, toDate, addDays, dow, occursOn, nextOccurrence, nextDue } from './tarih.js'; import { loads } from './denge.js'; import { uid } from './depo.js';
+import { call } from './esitle.js'; import { fold, CONCEPTS } from './oku.js'; import { today, nowStr, ymd, hm, toDate, addDays, dow, occursOn, nextOccurrence, nextDue } from './tarih.js'; import { loads } from './denge.js'; import { uid } from './depo.js'; import { urun } from './yemek.js';
 
 /* ---------- çocuk adlarını gizleme ---------- */
 const TAKMA = { tr: 'Çocuk', es: 'Peque', en: 'Child' }, EK = "(?:n?[iu]n|y?[iuea]|[dt][ea]n?|y?l[ea])";
@@ -24,11 +24,14 @@ const HG = { sun: 0, mon: 1, tue: 2, wed: 3, thu: 4, fri: 5, sat: 6 };
 function tekrar(r, date) { if (!r || !({ day: 1, week: 1, month: 1, year: 1 })[r.every]) return undefined; const o = { f: r.every[0] }; if (r.interval > 1 && r.interval < 53) o.n = Math.round(r.interval); if (gun(r.until)) o.u = r.until; if (o.f === 'w') { const d = [...new Set((r.days || []).map(x => HG[x]).filter(x => x != null))].sort(); o.d = d.length ? d : [dow(date)]; } return o; }
 const buyuk = s => s && s[0].toLocaleUpperCase('tr' === dil ? 'tr' : 'en') + s.slice(1); let dil = 'tr';
 const kisi = (s, d) => s ? d.members.find(m => fold(m.name) === fold(s))?.id ?? null : null;
+// Malzemeler: ingredients alınacaklar, pantry evde bulunanlar (işaretsiz gelir)
+function malzemeler(x, G) { const out = []; for (const [l, ev] of [[x.ingredients, false], [x.pantry, true]]) for (const s of Array.isArray(l) ? l : []) { const m = typeof s === 'string' ? buyuk(G.coz(s).replace(/\s+/g, ' ').trim().slice(0, 40)) : ''; if (m && !out.some(o => urun(o.t) === urun(m))) out.push({ t: m, on: !ev, ...(ev ? { ev } : {}) }); } return out.slice(0, 15); }
 // Claude'un kalemi -> yakalama ekranındaki taslak biçimi (oku.js ile aynı)
 export function taslak(items, d, lang, G = gizli(d.children, lang)) {
   dil = lang; const T = today(), out = [];
   for (const x of items || []) {
     const title = buyuk(G.coz(x.title).replace(/\s+/g, ' ').trim().slice(0, 120)); if (!title) continue; if (x.kind === 'item') { out.push({ kind: 'item', title, sure: .9 }); continue; }
+    if (x.kind === 'meal') { const date = gun(x.date) || T; if (date >= T && x.change !== 'cancel') out.push({ kind: 'meal', title, date, ing: malzemeler(x, G), sure: x.sure === false ? .4 : .9, ...(x.sure === false ? { vague: true } : {}) }); continue; }
     const ev = x.kind !== 'task', cancel = x.change === 'cancel', moved = x.change === 'move'; let date = gun(x.date); const time = ev ? saat(x.time) : null, con = CONCEPTS.find(c => c.re.test(fold(title)));
     let recur = !cancel && !moved ? tekrar(x.repeat, date || T) : undefined; if (recur) date = nextOccurrence({ start: (date || T) + 'T00:00', recur }, date && date > T ? date : T, 370) || date;
     const endDate = ev && date && gun(x.end_date) > date && !recur ? x.end_date : undefined; if (ev && date && (endDate || date) < T && !recur) continue; // geçmiş
@@ -50,21 +53,23 @@ export function ozet(d, G) {
   return { ids, plan: {
     events: ev.map(x => ({ id: no('p', x.e), title: G.kod(x.e.title), when: when(x), who: ad(x.e.owner), kids: kids(x.e), place: G.kod(x.e.place), note: G.kod(x.e.note).slice(0, 160) })),
     tasks: d.tasks.filter(k => !k.done).sort((a, b) => (a.due || '9').localeCompare(b.due || '9')).slice(0, 80).map(k => ({ id: no('t', k), title: G.kod(k.title), when: (k.due ? gunAd(k.due) : 'no date') + (k.recur ? ', ' + her(k.recur) : ''), who: ad(k.owner), kids: kids(k) })),
-    items: d.items.filter(i => !i.done).slice(0, 80).map(i => ({ id: no('a', i), title: G.kod(i.title) })), load: d.members.map(m => `${m.name} ${L.by[m.id]}`).join(', ') + `, nobody ${L.open}` } };
+    items: d.items.filter(i => !i.done).slice(0, 80).map(i => ({ id: no('a', i), title: G.kod(i.title) })),
+    meals: (d.meals || []).filter(m => m.date >= addDays(T, -21)).sort((a, b) => a.date.localeCompare(b.date)).slice(-60).map(m => ({ id: no('y', m), title: G.kod(m.title), when: gunAd(m.date) })), load: d.members.map(m => `${m.name} ${L.by[m.id]}`).join(', ') + `, nobody ${L.open}` } };
 }
 
 /* ---------- sohbetin önerdiği değişiklikler ---------- */
-// Her öneri { tur, once, sonra, gun } olur; sonra depoya yazılacak kayıttır. Uygulanamayan öneri atlanır. ids: özetteki kısa numara -> kayıt
+// Her öneri { tur, once, sonra, gun, no, ing } olur; sonra depoya yazılacak kayıt, no önerinin actions içindeki sırası, ing yemeğin malzemeleridir. Uygulanamayan öneri atlanır. ids: özetteki kısa numara -> kayıt
 const esit = (a, b) => [...new Set([...Object.keys(a), ...Object.keys(b)])].every(k => JSON.stringify(a[k]) === JSON.stringify(b[k]));
 export function oneriler(actions, ids, d, lang, taslaktan) {
-  const G = gizli(d.children, lang), W = new Map(), hepsi = [...d.events, ...d.tasks, ...d.items], bul = i => { const id = ids.get(i); return W.get(id) || hepsi.find(r => r.id === id); }, out = [], yaz = (tur, once, gunu, ...sonra) => { for (const r of sonra) W.set(r.id, r); out.push({ tur, once, gun: gunu, sonra: sonra.at(-1) }); };
-  for (const a of actions || []) {
-    if (a.op === 'add') { const x = taslak([{ children: [], change: 'new', ...a, sure: true }], d, lang, G)[0]; if (!x || x.kind === 'event' && !x.date) continue; yaz('add', null, x.date, taslaktan(x)); continue; }
+  const G = gizli(d.children, lang), W = new Map(), hepsi = [...d.events, ...d.tasks, ...d.items, ...(d.meals || [])], bul = i => { const id = ids.get(i); return W.get(id) || hepsi.find(r => r.id === id); }, out = [], yaz = (tur, once, gunu, ...sonra) => { for (const r of sonra) W.set(r.id, r); out.push({ tur, once, gun: gunu, sonra: sonra.at(-1), no }); }; let no = -1;
+  for (const a of actions || []) { no++;
+    if (a.op === 'add') { const x = taslak([{ children: [], change: 'new', ...a, sure: true }], d, lang, G)[0]; if (!x || x.kind === 'event' && !x.date) continue; if (x.kind === 'item' && [...d.items.filter(i => !W.has(i.id)), ...W.values()].some(i => i.k === 'item' && !i.done && !i.del && urun(i.title) === urun(x.title))) continue; // zaten listede
+      yaz('add', null, x.date, taslaktan(x)); if (x.kind === 'meal') out.at(-1).ing = x.ing; continue; }
     const r = bul(a.id); if (!r || r.del) continue; const ev = r.k === 'event', gunu = gun(a.day), tek = ev && r.recur && gunu; if (tek && !occursOn(r, gunu)) continue; const sil = { id: r.id, k: r.k, at: r.at, del: true };
     if (a.op === 'delete') { tek ? yaz('delete', r, gunu, { ...r, skip: [...(r.skip || []), gunu] }) : yaz('delete', r, null, sil); continue; }
-    if (a.op === 'done') { if (ev) continue; if (r.k === 'task' && r.recur && r.due) { const n = nextDue(r, today()); if (n) yaz('done', r, null, { ...r, due: n }); } else yaz('done', r, null, { ...r, done: today() }); continue; }
+    if (a.op === 'done') { if (ev || r.k === 'meal') continue; if (r.k === 'task' && r.recur && r.due) { const n = nextDue(r, today()); if (n) yaz('done', r, null, { ...r, due: n }); } else yaz('done', r, null, { ...r, done: today() }); continue; }
     if (a.op !== 'change') continue; const n = { ...r }, title = G.coz(a.title).trim().slice(0, 120); if (title) { n.title = title; if (ev) { const c = CONCEPTS.find(c => c.re.test(fold(title))); n.concept = c?.id; n.icon = c?.icon; } }
-    if (r.k !== 'item') { if (a.owner === '') n.owner = null; else if (a.owner) n.owner = kisi(a.owner, d) ?? r.owner; if (a.children) { const c = a.children.map(G.id).filter(Boolean); n.child = c.length || !a.children.length ? c : r.child; if (!n.child?.length) delete n.child; } }
+    if (r.k === 'meal') { if (gun(a.date) >= today()) n.date = a.date; } else if (r.k !== 'item') { if (a.owner === '') n.owner = null; else if (a.owner) n.owner = kisi(a.owner, d) ?? r.owner; if (a.children) { const c = a.children.map(G.id).filter(Boolean); n.child = c.length || !a.children.length ? c : r.child; if (!n.child?.length) delete n.child; } }
     if (r.k === 'task') { if (a.date === '') { delete n.due; delete n.recur; } else if (gun(a.date)) n.due = a.date; if (a.repeat && n.due) n.recur = tekrar(a.repeat, n.due) || n.recur; }
     if (ev) {
       const s0 = r.start.slice(0, 10), eski = tek ? gunu : s0, d1 = gun(a.date) || eski, h0 = r.allDay ? null : r.start.slice(11, 16), h1 = a.time === '' ? null : saat(a.time) || h0; n.start = d1 + 'T' + (h1 || '00:00'); if (!!r.allDay !== !h1) n.allDay = !h1; delete n.end;

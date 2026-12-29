@@ -1,1 +1,1 @@
-ortak takvim,ebeveyn,anne,baba,okul,yapılacaklar,alışveriş listesi,hatırlatıcı,planlayıcı,eş,ajanda
+ortak takvim,ebeveyn,anne,baba,okul,yapılacaklar,alışveriş,yemek listesi,hatırlatıcı,planlayıcı,eş
