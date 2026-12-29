@@ -1,1 +1,1 @@
-calendario compartido,padres,madre,colegio,tareas,lista compra,recordatorio,pareja,hijos,planes
+calendario compartido,padres,madre,colegio,tareas,lista compra,menú semanal,pareja,hijos,planes

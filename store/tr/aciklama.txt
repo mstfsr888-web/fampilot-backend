@@ -19,14 +19,19 @@ HATIRLATIR
 • Planlardan bir saat önce ve akşamları yarının tek bir özetiyle.
 • “Yarın ne var?”, “Yüzme ne zaman?” diye sorun, takvimden yanıtlasın.
 
+YEMEĞİ VE ALIŞVERİŞİ TOPLAR
+• “Canım pilav istiyor” yazın, bu akşamın yemeği olsun. Haftalık yemek listesini yapıştırın, günlere yerleşsin.
+• Bir yemeğin malzemelerini bir kez yazın. Sonra hatırlar, evde olmayanları ortak alışveriş listesine ekler.
+• “Sütü aldım” yazınca listeden işaretler.
+
 AYRICA
-• Haftalık ve aylık görünüm, tekrar eden planlar, ortak alışveriş listesi
+• Haftalık ve aylık görünüm, tekrar eden planlar
 • Google, Apple ve okul takvimlerini dosyadan alma ve dışa aktarma (.ics)
 • Türkçe, İspanyolca, İngilizce; koyu görünüm
 
 PİTİRFAM PREMIUM (isteğe bağlı)
 • Okul mesajlarını ve fotoğrafları yapay zekâ (Anthropic’in Claude hizmeti) okur.
-• Yardımcıya sorun ya da isteyin: planlarınızı yanıtlar, ekler, değiştirir. Her değişikliği önce siz onaylarsınız.
+• Yardımcıya sorun ya da isteyin: planlarınızı yanıtlar, ekler, değiştirir. Haftanın yemeklerini ve malzemelerini de önerir. Her değişikliği önce siz onaylarsınız.
 • Tek abonelik ailedeki bütün telefonlarda çalışır. Ayda 200 istek.
 • Yapay zekâ yalnızca siz izin verince çalışır. O zaman okuttuğunuz mesaj ya da fotoğraf, yardımcıya sorduğunuzda da planlarınız Claude’a gönderilir. Uygulamaya yazdığınız çocuk adları yazılarda gizlenir.
 

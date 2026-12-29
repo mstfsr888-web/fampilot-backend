@@ -19,14 +19,19 @@ REMINDS YOU
 • An hour before each plan, plus one summary of tomorrow in the evening.
 • Ask “What’s on tomorrow?” or “When is swimming?” and it answers.
 
+SORTS MEALS AND SHOPPING
+• Type “I fancy rice” and it’s tonight’s dinner. Paste the weekly menu and each meal lands on its day.
+• Type a dish’s ingredients once. It remembers them and puts what you’re missing on the shared shopping list.
+• Type “I bought the milk” and it’s ticked off.
+
 AND ALSO
-• Week and month views, repeating plans, a shared shopping list
+• Week and month views, repeating plans
 • Import and export Google, Apple and school calendars (.ics)
 • English, Spanish and Turkish; dark mode
 
 PITIRFAM PREMIUM (optional)
 • AI (Anthropic’s Claude) reads school messages and photos.
-• Ask the assistant: it answers from your plans, adds and changes them. You approve every change first.
+• Ask the assistant: it answers from your plans, adds and changes them. It also suggests the week’s meals and their ingredients. You approve every change first.
 • One subscription covers every phone in the family. 200 requests a month.
 • The AI only works once you allow it. The message or photo you have it read, and your plans when you ask the assistant, are then sent to Claude. The children’s names you entered are hidden in text.
 

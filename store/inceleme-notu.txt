@@ -3,14 +3,15 @@ Pitirfam is a family planner. No account, login or demo user is needed: enter an
 How to try it:
 1. Tap the bar at the bottom ("Type, paste or ask") and then "Try an example". The app reads a sample school message and proposes one plan and two to-dos. Tap "Add 3 items".
 2. Sharing: Family tab > "Create invite code". On a second device, tap "I have an invite code" on the first screen and paste it. No email or password is involved. The code works once and expires after 48 hours.
-3. Deleting data: Family tab > "Delete all data" removes everything from the phone and, if sharing is on, the family's records from our server.
+3. Meals: type "I fancy rice" in the same bar. It becomes tonight's meal; ingredients you type are remembered and the ticked ones go to the shopping list (To-dos tab).
+4. Deleting data: Family tab > "Delete all data" removes everything from the phone and, if sharing is on, the family's records from our server.
 
 Free version: message reading runs entirely on the device. Text is parsed locally and images/PDFs use Apple's Vision framework.
 
 Pitirfam Premium (auto-renewable subscription, monthly or yearly with a 7-day free trial):
-4. Family tab > "See Premium" shows both products, the price, the renewal terms, "Restore purchase", the terms of use and the privacy policy. One subscription is shared by the phones of one family that are connected with an invite code.
-5. After the purchase the app asks for permission before anything is sent to a third-party AI. The screen names the provider (Anthropic, Claude) and lists what is sent. With "Not now" nothing is sent. The permission can be withdrawn on the Family tab ("Allow AI").
-6. With permission: paste a message and tap "Read with AI", or tap the chat button at the bottom right and ask "Who's doing what this week?". The assistant only proposes changes; the user taps "Apply".
+5. Family tab > "See Premium" shows both products, the price, the renewal terms, "Restore purchase", the terms of use and the privacy policy. One subscription is shared by the phones of one family that are connected with an invite code.
+6. After the purchase the app asks for permission before anything is sent to a third-party AI. The screen names the provider (Anthropic, Claude) and lists what is sent. With "Not now" nothing is sent. The permission can be withdrawn on the Family tab ("Allow AI").
+7. With permission: paste a message and tap "Read with AI", or tap the chat button at the bottom right and ask "Who's doing what this week?" or "Suggest 5 easy dinners for this week". The assistant only proposes changes; the user taps "Apply".
 Requests go from our server to Anthropic's API. Our server does not store the message, photo or chat. The family has 200 AI requests a month (30 in the trial).
 
 Synced plans are end-to-end encrypted on the device with the system's WebCrypto (AES-GCM) before they reach our server. The server cannot read them.

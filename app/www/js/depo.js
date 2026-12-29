@@ -3,9 +3,9 @@ import { kv } from './native.js';
 const M = new Map(), subs = new Set(); let me = null, dirty = new Set(), skew = 0, saveT = null, last = null;
 export const set = { lang: null, look: 'auto', notif: null, eve: true, all: false, eveAt: '20:00', ai: null }; // ai: yapay zekâ izni (null sorulmadı)
 export const uid = p => p + '_' + [...crypto.getRandomValues(new Uint8Array(8))].map(b => (b % 36).toString(36)).join('') + Date.now().toString(36).slice(-4);
-const KIND = { event: 'events', task: 'tasks', item: 'items', member: 'members', child: 'children' };
+const KIND = { event: 'events', task: 'tasks', item: 'items', meal: 'meals', dish: 'dishes', member: 'members', child: 'children' }; // meal: bir günün yemeği, dish: bir yemeğin hatırlanan malzemeleri
 let cache = null;
-export function db() { if (cache) return cache; const d = { events: [], tasks: [], items: [], members: [], children: [], meta: {} }; for (const r of M.values()) if (!r.del) { if (r.k === 'meta') d.meta = r; else d[KIND[r.k]]?.push(r); } d.members.sort((a, b) => (a.ord ?? 9) - (b.ord ?? 9) || a.at - b.at); d.children.sort((a, b) => a.at - b.at); d.me = me; return cache = d; }
+export function db() { if (cache) return cache; const d = { events: [], tasks: [], items: [], meals: [], dishes: [], members: [], children: [], meta: {} }; for (const r of M.values()) if (!r.del) { if (r.k === 'meta') d.meta = r; else d[KIND[r.k]]?.push(r); } d.members.sort((a, b) => (a.ord ?? 9) - (b.ord ?? 9) || a.at - b.at); d.children.sort((a, b) => a.at - b.at); d.me = me; return cache = d; }
 export const get = id => { const r = M.get(id); return r && !r.del ? r : null; };
 export const getMe = () => me; export const setMe = id => { me = id; cache = null; persist(); };
 export const on = f => subs.add(f); const emit = w => { cache = null; for (const f of subs) f(w); };

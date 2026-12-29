@@ -1,10 +1,10 @@
 # Pitirfam
 
-Aile planlarını, işleri ve hatırlatmaları iki ebeveyn arasında paylaştıran uygulama. Okul mesajını yapıştırınca ya da ekran görüntüsünü paylaşınca plan ve iş çıkarır. Türkçe, İspanyolca, İngilizce.
+Aile planlarını, işleri ve hatırlatmaları iki ebeveyn arasında paylaştıran uygulama. Okul mesajını yapıştırınca ya da ekran görüntüsünü paylaşınca plan ve iş çıkarır. Ortak alışveriş ve yemek listesi vardır. Türkçe, İspanyolca, İngilizce.
 
 | Klasör | İçerik |
 |---|---|
-| `app/www/` | Uygulamanın kendisi. `js/oku.js` mesaj okuma motoru, `js/denge.js` yük dengesi, `js/sifre.js` uçtan uca şifreleme, `js/yapay.js` yapay zekâ okuması ve sohbet, `js/abone.js` abonelik |
+| `app/www/` | Uygulamanın kendisi. `js/oku.js` mesaj okuma motoru, `js/yemek.js` yemek istekleri, haftalık yemek listesi ve malzemeler, `js/denge.js` yük dengesi, `js/sifre.js` uçtan uca şifreleme, `js/yapay.js` yapay zekâ okuması ve sohbet, `js/abone.js` abonelik |
 | `app/ios/` | Xcode projesi (Capacitor 9). `Okuma.swift` telefonda görüntüden yazı okur |
 | `server/` | `sunucu.js` eşitleme, `odeme.js` Apple fişi denetimi, `yapay.js` Claude istekleri. Eşitlenen kayıtlar şifrelidir; yapay zekâ istekleri okunabilir geçer ama saklanmaz |
 | `store/` | App Store metinleri, görselleri ve form yanıtları |
@@ -21,7 +21,7 @@ Eski FamPilot tablolarına dokunulmaz; yeni tablolar `pf_` ile başlar.
 
 ## Premium
 
-Bedava sürüm yapay zekâ kullanmaz. Premium'da mesaj ve fotoğrafı Claude okur, sohbet yardımcısı açılır. Abonelik aileye bağlıdır, bağlı bütün telefonlar kullanır.
+Bedava sürüm yapay zekâ kullanmaz. Premium'da mesaj ve fotoğrafı Claude okur, sohbet yardımcısı açılır, yemek ve malzeme önerir. Abonelik aileye bağlıdır, bağlı bütün telefonlar kullanır.
 
 | Railway değişkeni | Ne işe yarar | Yazılmazsa |
 |---|---|---|
@@ -52,7 +52,7 @@ Bedava sürüm yapay zekâ kullanmaz. Premium'da mesaj ve fotoğrafı Claude oku
 
 ```
 cd test && node oku.test.mjs hepsi && node oku.test.mjs son && node oku.test.mjs zor && node --test cekirdek.test.mjs
-node --test yapay.test.mjs
+node --test yapay.test.mjs yemek.test.mjs
 DATABASE_URL=postgresql://… node --test sunucu.test.mjs premium.test.mjs   # sahte App Store ve sahte Claude ile
 DATABASE_URL=postgresql://… node premium-senaryo.mjs   # Playwright ister
 DATABASE_URL=postgresql://… python3 senaryo.py      # Playwright ve Chrome ister
