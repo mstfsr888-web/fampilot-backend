@@ -79,7 +79,7 @@ export const HELD = [
   ['tr', 'Servis yarın 10 dk erken gelecek', [e('2026-12-29', null)]],
   ['tr', 'Fen projesi teslim tarihi 11 Ocak Pazartesi', [t('2027-01-11')]],
   ['tr', 'Çarşambaları 16.30 Ela bale', [e('2026-12-30', '16:30', { c: ['Ela'], r: 'w' })]],
-  ['tr', 'domates biber patlıcan lazım', [i(1)]],
+  ['tr', 'domates biber patlıcan lazım', [i(3)]],
   ['tr', 'Yarınki yüzme dersi iptal oldu', [e('2026-12-29', null, { X: true })]],
   ['tr', 'Site aidatını ayın 10’una kadar yatır', [t('2027-01-10')]],
   ['tr', 'Cumartesi 10.00-12.30 arası atölye çalışması var, önlük getirelim', [e('2027-01-02', '10:00'), t('2027-01-02')]],

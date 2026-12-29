@@ -23,6 +23,50 @@
      }
     }
    }
+  },
+  "NSMicrophoneUsageDescription": {
+   "localizations": {
+    "tr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Yalnızca mikrofona dokunup konuştuğunuzda dinlemek için."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Para escucharte solo cuando tocas el micrófono y hablas."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "To listen only while you speak after tapping the microphone."
+     }
+    }
+   }
+  },
+  "NSSpeechRecognitionUsageDescription": {
+   "localizations": {
+    "tr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Söylediğinizi yazıya çevirmek için. iPhone’unuz bunu dilinizde kendi yapabiliyorsa sesiniz telefonunuzda kalır."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Para convertir en texto lo que dices. Si tu iPhone puede hacerlo en tu idioma, tu voz no sale de él."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "To turn what you say into text. If your iPhone can do this for your language, your voice stays on it."
+     }
+    }
+   }
   }
  }
 }

@@ -1,11 +1,15 @@
 {
- "_": "Gizlilik sayfasının Premium ile değişecek bölümleri. h: başlık, s: sayfadaki ilk bölümlerin yerine geçer (Barındırma, Silmek ve Çocuklar bölümleri aynı kalır), q: Destek'e eklenecek soru. Premium yayınlanmadan önce sayfaya konmaz.",
+ "_": "Gizlilik sayfasının Premium ve mikrofonla değişecek bölümleri. h: başlık, s: sayfadaki ilk bölümlerin yerine geçer (Barındırma, Silmek ve Çocuklar bölümleri aynı kalır), q: Destek'e eklenecek soru. Bu sürüm yayınlanmadan önce sayfaya konmaz.",
  "tr": {
   "h": "Neyin nerede durduğunu açıkça yazdık",
   "s": [
    [
     "Telefonda kalanlar",
     "Eşinizle paylaşmayı ya da yapay zekâyı açmadıkça planlarınız yalnızca telefonunuzda durur. Bedava sürümde mesajlar, görüntüler ve PDF’ler telefonunuzun içinde okunur; bize ya da bir yapay zekâ hizmetine gönderilmez. Telefonunuzun yedeği açıksa kendi yedeğinize girebilir."
+   ],
+   [
+    "Mikrofon",
+    "Mikrofon yalnızca siz düğmesine dokununca açılır; siz bitirince ya da birkaç saniye susunca kapanır. Konuşmanızı iPhone’un ses tanıması yazıya çevirir. Telefonunuz dilinizi kendisi çözebiliyorsa sesiniz telefondan çıkmaz. Çözemiyorsa uygulama önce size sorar; kabul ederseniz ses, yazıya çevrilmesi için Apple’a gider. Ses bize ulaşmaz ve kaydedilmez. İzni Aile bölümünden ya da iPhone Ayarları’ndan geri alabilirsiniz."
    ],
    [
     "Eşinizle paylaşınca",
@@ -37,6 +41,10 @@
     "Si no activas la opción de compartir ni la IA, los planes no salen de tu móvil. En la versión gratuita, los mensajes, las imágenes y los PDF se leen dentro de tu teléfono y no se envían ni a nosotros ni a ningún servicio de inteligencia artificial. Si tienes activada la copia de seguridad, pueden incluirse en ella."
    ],
    [
+    "Micrófono",
+    "El micrófono solo se abre cuando tocas su botón y se cierra al terminar o tras unos segundos de silencio. El reconocimiento de voz del iPhone convierte lo que dices en texto. Si tu móvil puede hacerlo en tu idioma, tu voz no sale de él. Si no puede, la app te pregunta antes; si aceptas, el audio se envía a Apple para convertirlo en texto. Tu voz no nos llega y no se graba. Puedes retirar el permiso en Familia o en Ajustes del iPhone."
+   ],
+   [
     "Al compartir con tu pareja",
     "Los planes, las tareas, la lista de la compra, el menú, los nombres de la familia y las notas se cifran en tu móvil y pasan por nuestro servidor. La clave solo está en los móviles conectados, así que no podemos leer los datos sincronizados. En el servidor también hay un número aleatorio de familia, números aleatorios de los móviles y la hora de la última conexión. No pedimos correo, teléfono ni contraseña."
    ],
@@ -64,6 +72,10 @@
    [
     "What stays on your phone",
     "Unless you turn on sharing or the AI, your plans stay on your phone. In the free version, messages, images and PDFs are read on your phone and are not sent to us or to any AI service. If phone backups are on, they may be included in your own backup."
+   ],
+   [
+    "Microphone",
+    "The microphone opens only when you tap its button. It closes when you finish or after a few seconds of silence. The iPhone’s speech recognition turns what you say into text. If your phone can do this for your language, your voice stays on it. If it can’t, the app asks you first; if you agree, the audio is sent to Apple to be turned into text. Your voice never reaches us and isn’t recorded. You can withdraw permission on the Family tab or in iPhone Settings."
    ],
    [
     "When you share with your partner",

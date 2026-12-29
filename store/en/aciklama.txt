@@ -7,6 +7,9 @@ READS THE MESSAGE
 • If it says “tomorrow’s lesson is cancelled” or “moved to Thursday”, it finds the plan in your calendar and asks.
 • This reading happens on your phone and is free.
 
+JUST SAY IT
+• Tap the microphone and say “buy milk and bread” or “dentist tomorrow at five”. It turns your words into text and sorts them out, and you confirm. This is free too.
+
 SHOWS THE LOAD
 • Two hedgehogs on a seesaw show who’s carrying more over the next seven days.
 • Tap Balance and it suggests what to hand over.

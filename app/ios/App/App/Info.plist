@@ -32,6 +32,10 @@
 	<string>public.app-category.productivity</string>
 	<key>NSCameraUsageDescription</key>
 	<string>Take a photo of a school notice to turn it into plans.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>To listen only while you speak after tapping the microphone.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>To turn what you say into text. If your iPhone can do this for your language, your voice stays on it.</string>
 	<key>CFBundleDocumentTypes</key>
 	<array>
 		<dict>

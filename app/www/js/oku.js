@@ -1,6 +1,6 @@
 // Mesaj okuma motoru: karışık bir mesajı etkinlik, iş ve alışveriş kalemine ayırır.
 // Tamamı telefonda çalışır; hiçbir metin dışarı gönderilmez. Türkçe, İspanyolca, İngilizce.
-import { ymd, toDate, addDays, dow, weekStart, addMonths, daysInMonth } from './tarih.js'; import { dilek, menuOku, listeden, icin, urunMu } from './yemek.js'; // karşılıklı kullanım: yemek.js bunları yalnızca çağrılınca kullanır
+import { ymd, toDate, addDays, dow, weekStart, addMonths, daysInMonth } from './tarih.js'; import { dilek, menuOku, listeden, icin, urunMu } from './yemek.js'; import { virgul, urunListe } from './soz.js'; // karşılıklı kullanım: yemek.js ve soz.js bunları yalnızca çağrılınca kullanır
 
 // Harfleri sadeleştirir ama uzunluğu değiştirmez; böylece bulunan yer özgün metinde de aynı yerdir.
 const MAP = { 'İ': 'i', 'I': 'i', 'ı': 'i', 'ş': 's', 'Ş': 's', 'ğ': 'g', 'Ğ': 'g', 'ü': 'u', 'Ü': 'u', 'ö': 'o', 'Ö': 'o', 'ç': 'c', 'Ç': 'c', 'â': 'a', 'î': 'i', 'û': 'u', 'á': 'a', 'é': 'e', 'í': 'i', 'ó': 'o', 'ú': 'u', 'ñ': 'n', 'Á': 'a', 'É': 'e', 'Í': 'i', 'Ó': 'o', 'Ú': 'u', 'Ñ': 'n', '’': "'", '‘': "'", '`': "'", '´': "'", '“': '"', '”': '"', '–': '-', '—': '-', '\u00a0': ' ' };
@@ -17,8 +17,8 @@ const SUF = "(?:'[a-z]{1,7}|(?:leri|lari|nda|nde|ya|ye|a|e|da|de|ta|te|in|i|yi|d
 const MX = `(${MRE})(?:(?<=oca[kg]|subat|mart|nisan|mayis|haziran|temmuz|agustos|eylul|ekim|kasim|arali[kg])(?:[td][ae](?:n|ki)?|[aeiu])(?![a-z]))?`;
 // Sayının önündeki ya da ardındaki gün adı: “Mon 11 - Fri 15 Jan”, “18 Ocak pazartesiden 22 Ocak cumaya”
 const DX = `(?:(?:${DRE})\\.?(?: gunu)?,? )?`, WX = `(?:,? \\(?(?:${DRE})\\)?(?: gun(?:u|ku|unden|une))?(?:'?(?:dan|den|tan|ten|ya|ye|a|e))?(?![a-z]))?`;
-const NUMW = { bir: 1, iki: 2, uc: 3, dort: 4, bes: 5, alti: 6, yedi: 7, sekiz: 8, dokuz: 9, on: 10, onbir: 11, 'on bir': 11, oniki: 12, 'on iki': 12, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, a: 1, an: 1, un: 1, una: 1, uno: 1, dos: 2, tres: 3, cuatro: 4, cinco: 5, seis: 6, siete: 7, ocho: 8, nueve: 9, diez: 10, once: 11, doce: 12 };
-const TRH = 'on bir|on iki|onbir|oniki|bir|iki|uc|dort|bes|alti|yedi|sekiz|dokuz|on', TRHD = 'on birde|on ikide|onbirde|onikide|birde|ikide|ucte|dortte|beste|altida|yedide|sekizde|dokuzda|onda';
+const NUMW = { bir: 1, iki: 2, uc: 3, dort: 4, bes: 5, alti: 6, yedi: 7, sekiz: 8, dokuz: 9, on: 10, onbir: 11, 'on bir': 11, oniki: 12, 'on iki': 12, 'on uc': 13, 'on dort': 14, 'on bes': 15, 'on alti': 16, 'on yedi': 17, 'on sekiz': 18, 'on dokuz': 19, yirmi: 20, 'yirmi bir': 21, 'yirmi iki': 22, 'yirmi uc': 23, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, a: 1, an: 1, un: 1, una: 1, uno: 1, dos: 2, tres: 3, cuatro: 4, cinco: 5, seis: 6, siete: 7, ocho: 8, nueve: 9, diez: 10, once: 11, doce: 12 };
+const TRH = 'on bir|on iki|on uc|on dort|on bes|on alti|on yedi|on sekiz|on dokuz|yirmi bir|yirmi iki|yirmi uc|yirmi|onbir|oniki|bir|iki|uc|dort|bes|alti|yedi|sekiz|dokuz|on', TRHD = 'on birde|on ikide|on ucte|on dortte|on beste|on altida|on yedide|on sekizde|on dokuzda|yirmi birde|yirmi ikide|yirmi ucte|yirmide|onbirde|onikide|birde|ikide|ucte|dortte|beste|altida|yedide|sekizde|dokuzda|onda';
 const ENH = 'one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve', ESH = 'una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce';
 const num = w => /^\d+$/.test(w) ? +w : NUMW[w.trim()] ?? null;
 
@@ -131,6 +131,7 @@ export function scan(f, now, lang, mdy) {
   each(new RegExp(`${pre}\\bsaat (\\d{1,2}|${TRH})(?!\\d|[:.]\\d)${loc}`, 'g'), m => { const t = H(num(m[2]), 0, PART[m[1]]); return t && { time: t }; });
   each(new RegExp(`${pre}\\bsaat (${TRHD})\\b`, 'g'), m => { const t = H(num(m[2].replace(/(te|ta|de|da)$/, '')), 0, PART[m[1]]); return t && { time: t }; });
   each(new RegExp(`\\b(sabah|ogleden sonra|aksam|gece|oglen|ogle) (\\d{1,2}|${TRHD})(?!\\d|[:.]\\d| (?:gun|hafta|ay|kisi|tane|adet|yas))${loc}`, 'g'), m => { const h = /^\d/.test(m[2]) ? +m[2] : num(m[2].replace(/(te|ta|de|da)$/, '')); const t = H(h, 0, PART[m[1]]); return t && { time: t }; });
+  if (lang === 'tr') each(new RegExp(`(?<=(?<![a-z])(?:yarin|bugun|gunu|pazartesi|sali|carsamba|persembe|cuma|cumartesi|pazar) )(${TRHD})(?![a-z']| (?:bir|biri|ikisi|ucu)(?![a-z]))`, 'g'), m => { const t = H(num(m[1].replace(/(te|ta|de|da)$/, '')), 0); return t && { time: t }; }); // “yarın on birde toplantı”
   each(/(?<=[,\s])(ucte|dortte|beste|altida|yedide|sekizde|dokuzda)(?=\s*(?:[.,!?]|$))/g, m => { const t = H(num(m[1].replace(/(te|ta|de|da)$/, '')), 0); return t && { time: t }; });
   each(/\b(\d{1,2})'(?:te|ta|de|da|e|a|ye|ya)\b(?! kadar)/g, m => { if (/(?:ayin|ocak|subat|mart|nisan|mayis|haziran|temmuz|agustos|eylul|ekim|kasim|aralik) ?$/.test(f.slice(0, m.index))) return null; const t = H(m[1], 0); return t && t.h && { time: t }; });
   each(new RegExp(`\\bat (\\d{1,2}|${ENH})(?!\\d|[:.]\\d|\\s?(?:st|nd|rd|th|%))\\b`, 'g'), m => { const t = H(num(m[1]), 0); return t && t.h && { time: t }; });
@@ -265,15 +266,18 @@ const POLITE = /katilim(?:iniz)?i? (?:rica|bekl)|bekliyoruz|bekleriz|bilgilerini
 const nameRe = n => new RegExp(`(?<![a-z])${fold(n).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?:'[a-z]{1,5}|(?:nin|nun|in|un|yi|yu|i|u|ya|ye|a|e)(?![a-z]))?(?![a-z])`);
 export function read(raw, ctx) {
   const { now, children = [], members = [], me = null, lang = 'tr', mdy = false } = ctx;
-  let text = raw.replace(/\r/g, '').replace(/[\u200e\u200f\u202a-\u202e\ufeff]/g, '');
+  let text = virgul(raw.replace(/\r/g, '').replace(/[\u200e\u200f\u202a-\u202e\ufeff]/g, ''), ctx);
   // WhatsApp dışa aktarma başlıkları ve e-posta üst bilgileri
   text = text.replace(/^\[?\d{1,2}[./]\d{1,2}[./]\d{2,4},? \d{1,2}[:.]\d{2}(?:[:.]\d{2})?(?: ?[ap]\.?m\.?)?\]?(?: -)? [^:\n]{1,40}: /gim, '')
     .replace(/^(?:from|to|cc|date|sent|de|para|fecha|enviado|kimden|kime|tarih|gonderen|gönderen|gönderme tarihi)\s*: .*[@\d].*$/gim, '').replace(/^(?:subject|asunto|konu)\s*: ?(?:(?:re|fwd?|ynt|rv|ilt)\s*: ?)*/gim, '').replace(/https?:\/\/\S+/g, ' ');
-  const dus = listeden(text, ctx); if (dus) return dus; // “sütü aldım”, “listeden sütü çıkar”
+  // “sütü aldım”, “listeden sütü çıkar”; “sütü aldım, yumurta lazım”: düşenler ayrılır, kalan okunur
+  { const p = text.length < 300 && !/\n\s*\S/.test(text.trim()) ? text.split(/[,;.!]\s+/) : [], r = p.length > 1 && p.length < 9 ? p.map(x => listeden(x, ctx)) : [], dus = r.length && r.every(Boolean) ? null : listeden(text, ctx); if (dus) return dus;
+    if (r.some(Boolean)) { const kalan = p.filter((_, i) => !r[i]).join(', '); return [...new Map(r.flatMap(x => x || []).map(x => [x.ref || x.title, x])).values(), ...(kalan.trim() ? read(kalan, ctx) : [])]; }
+  }
   const menu = menuOku(text, ctx); if (menu) return [...menu.liste, ...(/\S/.test(menu.kalan) ? read(menu.kalan, ctx).filter(x => x.date) : [])].slice(0, 20);
   const ye = t => { if (t.length > 160) return null; const f = fold(t); return dilek(t, f, scan(f, now, lang, mdy), ctx); };
   // “Akşama pilav yapalım, pirinç al”: yemekten sonrası ayrı cümle
-  const ayir = x => { if (x.t.length < 240 && !ye(x.t)) for (const m of x.t.matchAll(/,\s+/g)) if (ye(x.t.slice(0, m.index))) return [{ ...x, t: x.t.slice(0, m.index) }, { ...x, s: x.s + m.index + m[0].length, t: x.t.slice(m.index + m[0].length) }]; return [x]; };
+  const ayir = x => { if (x.t.length < 240) for (const m of x.t.matchAll(/,\s+/g)) if (ye(x.t.slice(0, m.index)) && (!ye(x.t) || urunListe(x.t.slice(m.index + m[0].length), ctx)) || urunListe(x.t.slice(0, m.index), ctx) && urunListe(x.t.slice(m.index + m[0].length), ctx)) return [{ ...x, t: x.t.slice(0, m.index) }, { ...x, s: x.s + m.index + m[0].length, t: x.t.slice(m.index + m[0].length) }]; return [x]; };
   const segs = segments(text).flatMap(ayir).flatMap(x => ye(x.t) ? [x] : clauses(x, now, lang, mdy)), items = [];
   const C = children.map(c => ({ id: c.id, name: c.name, re: nameRe(c.name) })), L = { lang, kids: C }, P = members.map(c => ({ id: c.id, re: nameRe(c.name) }));
   let head = null, last = null, lastLine = -1, gone = null;
@@ -294,7 +298,7 @@ export function read(raw, ctx) {
     const words = rest.replace(/[^\p{L}\d]+/gu, ' ').trim();
 
     // Alışveriş: “süt, ekmek ve yumurta al”, “add milk to the list”, “compra leche y pan”
-    if (!hits.some(h => h.date && h.date !== now.slice(0, 10)) && !con && !times.length) { const it = shopping(sg.t, f, ctx); if (it) { for (const t of it) items.push({ kind: 'item', title: t, sure: .9, src: sg.t.trim() }); last = null; continue; } }
+    if (!hits.some(h => h.date && h.date !== now.slice(0, 10)) && !con && !times.length) { const it = shopping(sg.t, f, ctx, segs.length === 1); if (it) { for (const t of it) items.push({ kind: 'item', title: t, sure: .9, src: sg.t.trim() }); last = null; continue; } }
     // Yalnızca tarih olan satır, altındaki satırların başlığıdır
     if (dates.length && !con && words.replace(/\b(?:gunu|tarihinde|tarihli|haftasi|program|programi|plan|horario|schedule|week of|semana del)\b/g, '').trim().length < 3) { if (last && lastLine === sg.line && !last.date) { stamp(last, dates[0], times[0], part, rec); last = null; continue; } head = { d: dates[0], t: times[0], part }; last = null; continue; }
     if (!words || (/^(?:(?:cok |many |much |muchas |mil )?(?:tesekkur|thanks|gracias)|saygilar|sevgiler|thank you|un saludo|saludos|regards|best|kind regards|kolay gelsin|iyi (?:gunler|aksamlar|tatiller|haftalar))/.test(words))) continue;
@@ -353,12 +357,13 @@ function stamp(it, d, t, part, rec, now) {
   else if (p && !it.endDate) { it.time = PH[p]; it.allDay = false; it.guess = true; }
   if (r) { it.recur = { ...r }; if (r.f === 'w' && !r.d) it.recur.d = [dow(date)]; }
 }
-function shopping(o, f, ctx) {
-  const ic = icin(o, f, ctx); if (ic?.length) return ic.map(x => x[0].toUpperCase() + x.slice(1));
+function shopping(o, f, ctx, tek) {
+  const ur = urunListe(o, ctx, tek), ust = x => x[0].toLocaleUpperCase(ctx.lang === 'tr' ? 'tr' : undefined) + x.slice(1); if (ur) return ur.map(ust).slice(0, 50);
+  const ic = icin(o, f, ctx); if (ic?.length) return ic.map(ust);
   let m = /^\s*(?:(?:alisveris )?listesine |(?:alisveris )?listeye )(.+?)(?: ekle(?:r misin)?)?[.!]*\s*$/.exec(f) || /^\s*(.+?) (?:alisveris )?listes?ine ekle[.!]*\s*$/.exec(f) || /^\s*(?:add|put) (.+?) (?:to|on) (?:the |my |our )?(?:shopping |grocery )?list[.!]*\s*$/.exec(f) || /^\s*(?:anade|anadir|pon|apunta) (.+?) (?:a|en) la lista(?: de la compra)?[.!]*\s*$/.exec(f)
     || /^\s*(?:marketten |eve )(.+?) al(?:ir misin|sana|alim|inacak)?[.!?]*\s*$/.exec(f) || /^\s*(?:buy|get|(?:we )?need(?: more| some)?(?= [^,]+(?:,| and ))|we need|we're out of|we are out of|out of|we've run out of|run out of|necesitamos|compra(?:r)?|hay que comprar) (.+?)[.!]*\s*$/.exec(f) || /^\s*((?:[^,.\s][^,.]{1,23},\s*)+[^,.]{2,30}?(?: (?:ve|and|y) [^,.]{2,24})?) (?:al(?:ir misin|sana|alim|inacak)?|lazim|bitti|bitmis)[.!?]*\s*$/.exec(f) || /^\s*((?:\S+ ){0,2}\S+) (?:lazim|bitti|bitmis)[.!]*\s*$/.exec(f) || /^\s*(sut|ekmek|yumurta|su|peynir|meyve|sebze|deterjan|bez|mama)(?:( ve \S+)*) al(?:ir misin|sana|alim)?[.!?]*\s*$/.exec(f) || /^\s*(?:falta|faltan) (.+?)[.!]*\s*$/.exec(f) || (x => x && x[1].split(/\s+ve\s+/).every(urunMu) ? x : null)(/^\s*(.+?) al(?:ir misin|sana|alim|inacak)?[.!?]*\s*$/.exec(f));
   if (!m) return null; const body = m[1] + (m[2] && /^ ve/.test(m[2]) ? m[2] : ''); const i = f.indexOf(body); if (i < 0 || body.length > (body.includes(',') ? 900 : 160)) return null;
   if (/\b(?:hediye|gift|present|regalo|kostum|costume|bilet|ticket|entradas)\b/.test(body)) return null;
   const s = o.slice(i, i + body.length);
-  return s.split(/\s*,\s*|\s+(?:ve|and|y|&|ile)\s+/i).map(x => x.trim().replace(/^(?:some|a|an|the|biraz|unos|unas|un|una|el|la|los|las)\s+/i, '')).filter(x => x.length > 1).map(x => x[0].toUpperCase() + x.slice(1)).slice(0, 50);
+  return s.split(/\s*,\s*|\s+(?:ve|and|y|&|ile)\s+/i).map(x => x.trim().replace(/^(?:some|a|an|the|biraz|unos|unas|un|una|el|la|los|las)\s+/i, '')).filter(x => x.length > 1).map(ust).slice(0, 50);
 }
